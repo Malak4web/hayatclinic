@@ -1,5 +1,5 @@
 <template>
-    <AdminDashboard v-if="isAdminRoute" :lang="lang" @exit-admin="closeAdmin" />
+    <AdminDashboard v-if="currentPath === '/admin'" :lang="lang" @exit-admin="navigate('/')" />
 
     <MobileAppShell
         v-else-if="isMobile"
@@ -10,10 +10,10 @@
     />
 
     <div v-else>
-        <!-- Glassmorphic Sticky Header with Official Logo & Live Currency Switcher -->
+        <!-- Glassmorphic Sticky Header (Multi-Page Navigation) -->
         <header class="site-header" :class="{ 'is-scrolled': scrolled }">
             <div class="container header-inner">
-                <a href="#top" class="brand">
+                <a href="/" class="brand" @click.prevent="navigate('/')">
                     <img
                         src="/images/official/logo-luxury.jpg"
                         alt="عيادات الحياة لطب الأسنان"
@@ -27,12 +27,36 @@
 
                 <nav aria-label="Primary">
                     <ul class="nav-links">
-                        <li><a href="#services" class="nav-link">{{ t.nav.services }}</a></li>
-                        <li><a href="#cases" class="nav-link">{{ t.nav.cases }}</a></li>
-                        <li><a href="#calculator" class="nav-link">{{ lang === 'ar' ? 'خطتك العلاجية' : 'Plan Builder' }}</a></li>
-                        <li><a href="#global-tourism" class="nav-link">{{ lang === 'ar' ? 'السياحة العلاجية' : 'Global Patients' }}</a></li>
-                        <li><a href="#doctors" class="nav-link">{{ t.nav.doctors }}</a></li>
-                        <li><a href="#branches" class="nav-link">{{ t.nav.branches }}</a></li>
+                        <li>
+                            <a href="/" class="nav-link" :class="{ 'is-active': currentPath === '/' }" @click.prevent="navigate('/')">
+                                {{ t.nav.home }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/doctors" class="nav-link" :class="{ 'is-active': currentPath === '/doctors' }" @click.prevent="navigate('/doctors')">
+                                {{ t.nav.doctors }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/services" class="nav-link" :class="{ 'is-active': currentPath === '/services' }" @click.prevent="navigate('/services')">
+                                {{ t.nav.services }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/cases" class="nav-link" :class="{ 'is-active': currentPath === '/cases' }" @click.prevent="navigate('/cases')">
+                                {{ t.nav.cases }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/tourism" class="nav-link" :class="{ 'is-active': currentPath === '/tourism' }" @click.prevent="navigate('/tourism')">
+                                {{ lang === 'ar' ? 'السياحة العلاجية' : 'Global Patients' }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/branches" class="nav-link" :class="{ 'is-active': currentPath === '/branches' }" @click.prevent="navigate('/branches')">
+                                {{ t.nav.branches }}
+                            </a>
+                        </li>
                     </ul>
                 </nav>
 
@@ -40,7 +64,9 @@
                     <button type="button" class="lang-toggle" @click="toggleLang">
                         {{ lang === 'ar' ? 'EN' : 'عربي' }}
                     </button>
-                    <a href="#booking" class="btn btn--primary btn--sm">{{ t.nav.book }}</a>
+                    <a href="/booking" class="btn btn--primary btn--sm" @click.prevent="navigate('/booking')">
+                        {{ t.nav.book }}
+                    </a>
                     <button type="button" class="mobile-menu-btn" @click="mobileOpen = !mobileOpen" aria-label="Menu">
                         ☰
                     </button>
@@ -50,389 +76,472 @@
 
         <!-- Mobile Drawer -->
         <div v-if="mobileOpen" class="mobile-drawer" @click="mobileOpen = false">
-            <a href="#services" class="nav-link">{{ t.nav.services }}</a>
-            <a href="#cases" class="nav-link">{{ t.nav.cases }}</a>
-            <a href="#calculator" class="nav-link">{{ lang === 'ar' ? 'حاسبة التكلفة' : 'Cost Estimator' }}</a>
-            <a href="#global-tourism" class="nav-link">{{ lang === 'ar' ? 'السياحة العلاجية' : 'Global Patients' }}</a>
-            <a href="#doctors" class="nav-link">{{ t.nav.doctors }}</a>
-            <a href="#branches" class="nav-link">{{ t.nav.branches }}</a>
-            <a href="#booking" class="btn btn--primary">{{ t.nav.book }}</a>
+            <a href="/" class="nav-link" @click.prevent="navigate('/')">{{ t.nav.home }}</a>
+            <a href="/doctors" class="nav-link" @click.prevent="navigate('/doctors')">{{ t.nav.doctors }}</a>
+            <a href="/services" class="nav-link" @click.prevent="navigate('/services')">{{ t.nav.services }}</a>
+            <a href="/cases" class="nav-link" @click.prevent="navigate('/cases')">{{ t.nav.cases }}</a>
+            <a href="/tourism" class="nav-link" @click.prevent="navigate('/tourism')">{{ lang === 'ar' ? 'السياحة العلاجية' : 'Global Patients' }}</a>
+            <a href="/branches" class="nav-link" @click.prevent="navigate('/branches')">{{ t.nav.branches }}</a>
+            <a href="/booking" class="btn btn--primary" @click.prevent="navigate('/booking')">{{ t.nav.book }}</a>
         </div>
 
-        <!-- Hero Section (Real Enhanced Hayat Reception + Official Gold Emblem) -->
-        <section id="top" class="hero">
-            <div class="container hero-grid">
-                <div>
-                    <span class="eyebrow">✦ {{ t.hero.badge }}</span>
-                    <h1 class="hero-title editorial-title">
-                        {{ t.hero.titleStart }}
-                        <span class="accent">{{ t.hero.titleAccent }}</span>
-                    </h1>
-                    <p class="hero-desc">{{ t.hero.desc }}</p>
-
-                    <div class="hero-ctas">
-                        <a href="#booking" class="btn btn--primary">{{ t.hero.ctaBook }}</a>
-                        <a href="#calculator" class="btn btn--gold">{{ lang === 'ar' ? 'صمّم خطتك العلاجية' : 'Build Your Plan' }}</a>
-                        <a href="#global-tourism" class="btn btn--outline">
-                            ✈️ {{ lang === 'ar' ? 'زائر من الخارج؟' : 'Flying In?' }}
-                        </a>
-                    </div>
-
-                    <div class="hero-stats">
-                        <div class="stat-item">
-                            <span class="stat-value">+{{ data.clinic.years_experience }}</span>
-                            <span class="stat-label">{{ t.hero.statYears }}</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-value">{{ data.clinic.google_rating }} ★</span>
-                            <span class="stat-label">{{ t.hero.statRating }}</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-value">{{ data.branches.length || 3 }}</span>
-                            <span class="stat-label">{{ t.hero.statBranches }}</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-value">+12K</span>
-                            <span class="stat-label">{{ t.hero.statSmiles }}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="hero-visual">
-                    <div class="hero-frame">
-                        <img
-                            src="/images/brand/reception-atelier.jpg"
-                            alt="عيادات الحياة لطب الأسنان"
-                        />
-                    </div>
-                    <div class="hero-float-badge anim-float">
-                        <span class="anim-spin-slow">✦</span>
-                        <span>{{ t.hero.badgeFloat }}</span>
-                    </div>
-                    <div class="hero-float-card">
-                        <div class="icon-circle anim-breathe">✦</div>
-                        <div>
-                            <strong style="display:block; font-size:0.92rem; color:var(--teal-900);">{{ t.hero.floatTitle }}</strong>
-                            <span style="font-size:0.78rem; color:var(--ink-500);">{{ t.hero.floatSub }}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Trust Pillars Strip -->
-        <div class="trust-strip">
-            <div class="container trust-grid">
-                <div v-for="(item, idx) in t.trust" :key="idx" class="trust-item">
-                    <div class="trust-icon anim-float-sm">✦</div>
+        <!-- =================================================================
+             PAGE 1: HOME (/) — Focused Flagship Showcase
+             ================================================================= -->
+        <main v-if="currentPath === '/'">
+            <section class="hero">
+                <div class="container hero-grid">
                     <div>
-                        <strong>{{ item.title }}</strong>
-                        <span>{{ item.sub }}</span>
+                        <span class="eyebrow">✦ {{ t.hero.badge }}</span>
+                        <h1 class="hero-title editorial-title">
+                            {{ t.hero.titleStart }}
+                            <span class="accent">{{ t.hero.titleAccent }}</span>
+                        </h1>
+                        <p class="hero-desc">{{ t.hero.desc }}</p>
+
+                        <div class="hero-ctas">
+                            <a href="/booking" class="btn btn--primary" @click.prevent="navigate('/booking')">{{ t.hero.ctaBook }}</a>
+                            <a href="/services" class="btn btn--gold" @click.prevent="navigate('/services')">{{ lang === 'ar' ? 'استكشف خدماتنا' : 'Explore Services' }}</a>
+                            <a href="/tourism" class="btn btn--outline" @click.prevent="navigate('/tourism')">
+                                ✈️ {{ lang === 'ar' ? 'زائر من الخارج؟' : 'Flying In?' }}
+                            </a>
+                        </div>
+
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">+{{ data.clinic.years_experience }}</span>
+                                <span class="stat-label">{{ t.hero.statYears }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ data.clinic.google_rating }} ★</span>
+                                <span class="stat-label">{{ t.hero.statRating }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ data.branches.length || 3 }}</span>
+                                <span class="stat-label">{{ t.hero.statBranches }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">+12K</span>
+                                <span class="stat-label">{{ t.hero.statSmiles }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="hero-frame">
+                            <img src="/images/brand/reception-atelier.jpg" alt="عيادات الحياة لطب الأسنان" />
+                        </div>
+                        <div class="hero-float-badge anim-float">
+                            <span class="anim-spin-slow">✦</span>
+                            <span>{{ t.hero.badgeFloat }}</span>
+                        </div>
+                        <div class="hero-float-card">
+                            <div class="icon-circle anim-breathe">✦</div>
+                            <div>
+                                <strong style="display:block; font-size:0.92rem; color:var(--teal-900);">{{ t.hero.floatTitle }}</strong>
+                                <span style="font-size:0.78rem; color:var(--ink-500);">{{ t.hero.floatSub }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trust Pillars Strip -->
+            <div class="trust-strip">
+                <div class="container trust-grid">
+                    <div v-for="(item, idx) in t.trust" :key="idx" class="trust-item">
+                        <div class="trust-icon anim-float-sm">✦</div>
+                        <div>
+                            <strong>{{ item.title }}</strong>
+                            <span>{{ item.sub }}</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Google Reviews — Elevated FIRST Section (Dual Opposing Luxury Marquee + Direct Conversion CTA) -->
-        <section id="reviews" class="section section--alt" style="overflow:hidden;">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow">★★★★★ {{ t.reviews.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.reviews.title }}</h2>
-                    <p class="section-subtitle">{{ t.reviews.sub }}</p>
+            <!-- Elevated FIRST Section: Dual Opposing Google Reviews Marquee -->
+            <section class="section section--alt" style="overflow:hidden;">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <span class="eyebrow">★★★★★ {{ t.reviews.eyebrow }}</span>
+                        <h2 class="section-title editorial-title">{{ t.reviews.title }}</h2>
+                        <p class="section-subtitle">{{ t.reviews.sub }}</p>
+                    </div>
                 </div>
-            </div>
-            <ReviewsMarquee :reviews="data.reviews" :lang="lang" />
-            <div class="container" style="text-align:center; margin-top:2.2rem;">
-                <a href="#booking" class="btn btn--primary">
-                    {{ lang === 'ar' ? 'ابدأ تجربتك الآن — احجز موعدك' : 'Begin Your Experience — Book Now' }}
-                </a>
-            </div>
-        </section>
-
-        <!-- Bento Luxury Experience Grid -->
-        <section class="section">
-            <div class="container">
-                <BentoExperienceGrid :lang="lang" />
-            </div>
-        </section>
-
-        <!-- Doctors Showcase (Elevated High for Immediate Clinical Trust) -->
-        <section id="doctors" class="section section--alt">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow">{{ t.doctors.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.doctors.title }}</h2>
-                    <p class="section-subtitle">{{ t.doctors.sub }}</p>
-                </div>
-
-                <div class="grid-3">
-                    <article v-for="doc in data.doctors" :key="doc.id" class="card doctor-card">
-                        <div class="doctor-photo">
-                            <img :src="doc.avatar_url || '/images/official/interior-suite-enhanced.jpg'" :alt="lang === 'ar' ? doc.name_ar : doc.name_en" />
-                        </div>
-                        <div class="doctor-body">
-                            <span class="doctor-cred">{{ doc.credentials }} • +{{ doc.experience_years }} {{ t.doctors.yearsExp }}</span>
-                            <h3 style="font-size:1.25rem; color:var(--teal-900); font-weight:800;">{{ lang === 'ar' ? doc.name_ar : doc.name_en }}</h3>
-                            <p style="font-size:0.86rem; font-weight:700; color:var(--teal-700); margin-bottom:0.7rem;">{{ lang === 'ar' ? doc.title_ar : doc.title_en }}</p>
-                            <p style="font-size:0.88rem; color:var(--ink-500); margin-bottom:0.9rem; flex:1;">{{ lang === 'ar' ? doc.bio_ar : doc.bio_en }}</p>
-                            <div
-                                v-if="doctorQuote(doc.id)"
-                                style="padding:0.75rem 0.9rem; border-radius:12px; background:var(--bg-ivory); border-inline-start:3px solid var(--gold-500); margin-bottom:1rem; font-size:0.8rem; color:var(--ink-700);"
-                            >
-                                <div style="color:var(--gold-500); font-size:0.74rem; margin-bottom:0.15rem;">★★★★★ • Google</div>
-                                <div>“{{ doctorQuote(doc.id)[lang] }}”</div>
-                                <strong style="display:block; font-size:0.74rem; color:var(--teal-950); margin-top:0.2rem;">— {{ doctorQuote(doc.id).author }}</strong>
-                            </div>
-                            <button type="button" class="btn btn--outline btn--sm" style="width:100%;" @click="jumpToBooking({ doctorId: doc.id, branchId: doc.primary_branch_id })">
-                                {{ t.doctors.bookDoctor }} {{ lang === 'ar' ? doc.name_ar : doc.name_en }}
-                            </button>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- New HAYAT Brand Identity Showcase -->
-        <section id="brand-maison" class="section section--alt">
-            <div class="container">
-                <BrandMaisonShowcase :lang="lang" />
-            </div>
-        </section>
-
-        <!-- Services Grid (With Live Multi-Currency Pricing) -->
-        <section id="services" class="section">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow">{{ t.services.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.services.title }}</h2>
-                    <p class="section-subtitle">{{ t.services.sub }}</p>
-                </div>
-
-                <div class="grid-3">
-                    <article v-for="svc in data.services" :key="svc.id" class="card service-card">
-                        <div class="service-media">
-                            <img :src="svc.image_url || '/images/official/interior-suite-enhanced.jpg'" :alt="lang === 'ar' ? svc.name_ar : svc.name_en" />
-                            <span class="service-pill">{{ lang === 'ar' ? svc.visits_ar : svc.visits_en }}</span>
-                        </div>
-                        <div class="service-body">
-                            <h3>{{ lang === 'ar' ? svc.name_ar : svc.name_en }}</h3>
-                            <p>{{ lang === 'ar' ? svc.short_desc_ar : svc.short_desc_en }}</p>
-                            <div class="service-meta">
-                                <span>⏱ {{ lang === 'ar' ? svc.duration_ar : svc.duration_en }}</span>
-                                <span style="color:var(--gold-600);">
-                                    ✦ {{ lang === 'ar' ? 'خطة مخصصة بعد التقييم' : 'Tailored After Exam' }}
-                                </span>
-                            </div>
-                            <div class="service-actions">
-                                <button type="button" class="btn btn--outline btn--sm" style="flex:1;" @click="activeService = svc">
-                                    {{ t.services.details }}
-                                </button>
-                                <button type="button" class="btn btn--primary btn--sm" style="flex:1;" @click="jumpToBooking({ serviceId: svc.id })">
-                                    {{ t.services.bookThis }}
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Bespoke Treatment Plan Builder (Zero Prices) -->
-        <section id="calculator" class="section section--alt">
-            <div class="container">
-                <CostInstallmentCalculator
-                    :lang="lang"
-                    :branches="data.branches"
-                    @book-quote="jumpToBooking"
-                />
-            </div>
-        </section>
-
-        <!-- Sculptural Curved Transition into Dark Band -->
-        <svg class="curve-divider" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,54 L0,22 Q720,-24 1440,22 L1440,54 Z" fill="#141210" />
-        </svg>
-
-        <!-- Global Dental Tourism Hub (International Growth Engine) -->
-        <section id="global-tourism" class="section section--dark">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow eyebrow--dark">✈️ {{ lang === 'ar' ? 'وجهة عالمية لطب الأسنان في القاهرة' : 'International Dental Destination — Cairo' }}</span>
-                    <h2 class="section-title editorial-title">
-                        {{ lang === 'ar' ? 'ابتسامة بمواصفات سويسرية.. في قلب القاهرة' : 'Swiss-Grade Dentistry in the Heart of Cairo' }}
-                    </h2>
-                    <p class="section-subtitle">
-                        {{ lang === 'ar' ? 'نستقبل مرضانا من الخليج وأوروبا وأمريكا بخطة علاجية مضمونة في ٥ أيام فقط وبوفر يصل إلى ٧٤٪.' : 'Welcoming international patients from the Gulf, Europe, and North America with a precision 5-day VIP smile protocol.' }}
-                    </p>
-                </div>
-                <GlobalTourismHub :lang="lang" :branches="data.branches" />
-            </div>
-        </section>
-
-        <!-- Real Clinical Before & After Gallery (Zero Women Images) -->
-        <section id="cases" class="section">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow">{{ t.cases.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.cases.title }}</h2>
-                    <p class="section-subtitle">{{ t.cases.sub }}</p>
-                </div>
-
-                <div class="filter-tabs">
-                    <button
-                        v-for="cat in caseCategories"
-                        :key="cat"
-                        type="button"
-                        class="filter-tab"
-                        :class="{ 'is-active': activeCaseFilter === cat }"
-                        @click="activeCaseFilter = cat"
-                    >
-                        {{ t.cases.filters[cat] }}
+                <ReviewsMarquee :reviews="data.reviews" :lang="lang" />
+                <div class="container" style="text-align:center; margin-top:2.2rem;">
+                    <button type="button" class="btn btn--primary" @click="navigate('/booking')">
+                        {{ lang === 'ar' ? 'ابدأ تجربتك الآن — احجز موعدك' : 'Begin Your Experience — Book Now' }}
                     </button>
                 </div>
+            </section>
 
-                <div class="grid-3">
-                    <article v-for="c in filteredCases" :key="c.id" class="card ba-card">
-                        <BeforeAfterSlider
-                            :before-image="c.before_image_url"
-                            :after-image="c.after_image_url"
-                            :before-label="t.cases.before"
-                            :after-label="t.cases.after"
-                        />
-                        <div class="ba-info">
-                            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
-                                <strong style="font-size:1.05rem; color:var(--teal-900);">{{ lang === 'ar' ? c.title_ar : c.title_en }}</strong>
+            <!-- Bento Luxury Experience Grid -->
+            <section class="section">
+                <div class="container">
+                    <BentoExperienceGrid :lang="lang" />
+                </div>
+            </section>
+
+            <!-- Medical Team Highlight -->
+            <section class="section section--alt">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <span class="eyebrow">{{ t.doctors.eyebrow }}</span>
+                        <h2 class="section-title editorial-title">{{ t.doctors.title }}</h2>
+                        <p class="section-subtitle">{{ t.doctors.sub }}</p>
+                    </div>
+                    <div class="grid-3">
+                        <article v-for="doc in data.doctors" :key="doc.id" class="card doctor-card">
+                            <div class="doctor-photo">
+                                <img :src="doc.avatar_url || '/images/official/interior-suite-enhanced.jpg'" :alt="lang === 'ar' ? doc.name_ar : doc.name_en" />
                             </div>
-                            <p style="font-size:0.88rem; color:var(--ink-500); margin-bottom:1rem;">{{ lang === 'ar' ? c.summary_ar : c.summary_en }}</p>
-                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-                                <span v-if="c.doctor" style="font-size:0.82rem; font-weight:700; color:var(--teal-800);">
-                                    {{ lang === 'ar' ? c.doctor.name_ar : c.doctor.name_en }}
-                                </span>
-                                <button type="button" class="btn btn--outline btn--sm" @click="jumpToBooking({ notes: lang === 'ar' ? c.title_ar : c.title_en })">
-                                    {{ t.cases.bookSimilar }}
+                            <div class="doctor-body">
+                                <span class="doctor-cred">{{ doc.credentials }} • +{{ doc.experience_years }} {{ t.doctors.yearsExp }}</span>
+                                <h3 style="font-size:1.25rem; color:var(--teal-900); font-weight:800;">{{ lang === 'ar' ? doc.name_ar : doc.name_en }}</h3>
+                                <p style="font-size:0.86rem; font-weight:700; color:var(--teal-700); margin-bottom:0.7rem;">{{ lang === 'ar' ? doc.title_ar : doc.title_en }}</p>
+                                <div v-if="doctorQuote(doc.id)" style="padding:0.75rem 0.9rem; border-radius:12px; background:var(--bg-ivory); border-inline-start:3px solid var(--gold-500); margin-bottom:1rem; font-size:0.8rem; color:var(--ink-700);">
+                                    <div style="color:var(--gold-500); font-size:0.74rem; margin-bottom:0.15rem;">★★★★★ • Google</div>
+                                    <div>“{{ doctorQuote(doc.id)[lang] }}”</div>
+                                    <strong style="display:block; font-size:0.74rem; color:var(--teal-950); margin-top:0.2rem;">— {{ doctorQuote(doc.id).author }}</strong>
+                                </div>
+                                <button type="button" class="btn btn--outline btn--sm" style="width:100%;" @click="jumpToBooking({ doctorId: doc.id, branchId: doc.primary_branch_id })">
+                                    {{ t.doctors.bookDoctor }} {{ lang === 'ar' ? doc.name_ar : doc.name_en }}
                                 </button>
                             </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Real Clinic Luxury Suite Editorial Showcase -->
-        <section class="section section--alt" style="padding-block:3.5rem;">
-            <div class="container">
-                <div class="clinic-showcase-banner">
-                    <img
-                        src="/images/brand/suite-atelier.jpg"
-                        alt="جناح العلاج — عيادات الحياة لطب الأسنان"
-                    />
-                    <div class="clinic-showcase-overlay">
-                        <span class="eyebrow eyebrow--dark">✦ {{ lang === 'ar' ? 'جولة داخل عيادات الحياة' : 'Inside Al-Hayat Dental Clinics' }}</span>
-                        <h2 style="font-size:clamp(1.65rem, 3vw, 2.5rem); font-weight:800; margin-bottom:0.65rem;">
-                            {{ lang === 'ar' ? 'مكان مصمم ليمنحك الهدوء والثقة التامة' : 'An Architectural Space Designed for Calm & Confidence' }}
-                        </h2>
-                        <p style="max-width:640px; color:rgba(255,255,255,0.86); margin-bottom:1.25rem;">
-                            {{ lang === 'ar' ? 'غرف علاج معقمة بأحدث التقنيات الأوروبية وإضاءة هادئة وتجهيزات رقمية متكاملة لأن زيارة طبيب الأسنان يجب أن تكون تجربة راقية ومريحة.' : 'European Class-B sterilized suites with serene daylight and digital precision — because dental care should feel calm and restorative.' }}
-                        </p>
-                        <a href="#booking" class="btn btn--gold btn--sm">{{ t.hero.ctaBook }}</a>
+                        </article>
+                    </div>
+                    <div style="text-align:center; margin-top:2rem;">
+                        <button type="button" class="btn btn--outline" @click="navigate('/doctors')">
+                            {{ lang === 'ar' ? 'تعرّف أكثر على الفريق الطبي والهوية ←' : 'Explore Full Medical Team →' }}
+                        </button>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Interactive Smile Advisor Quiz -->
-        <section id="smile-quiz" class="section">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow">{{ t.quiz.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.quiz.title }}</h2>
-                    <p class="section-subtitle">{{ t.quiz.sub }}</p>
-                </div>
-                <SmileAdvisorQuiz :lang="lang" :t="t" @book-recommended="handleQuizRecommendation" />
-            </div>
-        </section>
-
-        <!-- Transparent Treatment Packages -->
-        <section id="packages" class="section">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow">{{ t.packages.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.packages.title }}</h2>
-                    <p class="section-subtitle">{{ t.packages.sub }}</p>
-                </div>
-
-                <div class="grid-3">
-                    <article v-for="pkg in data.packages" :key="pkg.id" class="card package-card" :class="{ 'is-popular': pkg.is_popular }">
-                        <span v-if="pkg.badge_ar" class="package-badge">{{ lang === 'ar' ? pkg.badge_ar : pkg.badge_en }}</span>
-                        <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:0.35rem;">{{ lang === 'ar' ? pkg.name_ar : pkg.name_en }}</h3>
-                        <p style="font-size:0.9rem; opacity:0.82;">{{ lang === 'ar' ? pkg.subtitle_ar : pkg.subtitle_en }}</p>
-                        <div class="package-price">{{ lang === 'ar' ? pkg.price_label_ar : pkg.price_label_en }}</div>
-                        <ul class="feature-list">
-                            <li v-for="(feat, i) in (lang === 'ar' ? pkg.features_ar : pkg.features_en)" :key="i">
-                                <span class="check-dot">✓</span>
-                                <span>{{ feat }}</span>
-                            </li>
-                        </ul>
-                        <button
-                            type="button"
-                            class="btn"
-                            :class="pkg.is_popular ? 'btn--gold' : 'btn--primary'"
-                            style="width:100%;"
-                            @click="jumpToBooking({ notes: lang === 'ar' ? pkg.name_ar : pkg.name_en })"
-                        >
-                            {{ t.packages.choose }}
+            <!-- Featured Services Preview (Top 3 + Link to /services) -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <span class="eyebrow">{{ t.services.eyebrow }}</span>
+                        <h2 class="section-title editorial-title">{{ t.services.title }}</h2>
+                        <p class="section-subtitle">{{ t.services.sub }}</p>
+                    </div>
+                    <div class="grid-3">
+                        <article v-for="svc in data.services.slice(0, 3)" :key="svc.id" class="card service-card">
+                            <div class="service-media">
+                                <img :src="svc.image_url || '/images/official/interior-suite-enhanced.jpg'" :alt="lang === 'ar' ? svc.name_ar : svc.name_en" />
+                                <span class="service-pill">{{ lang === 'ar' ? svc.visits_ar : svc.visits_en }}</span>
+                            </div>
+                            <div class="service-body">
+                                <h3>{{ lang === 'ar' ? svc.name_ar : svc.name_en }}</h3>
+                                <p>{{ lang === 'ar' ? svc.short_desc_ar : svc.short_desc_en }}</p>
+                                <div class="service-actions">
+                                    <button type="button" class="btn btn--outline btn--sm" style="flex:1;" @click="activeService = svc">{{ t.services.details }}</button>
+                                    <button type="button" class="btn btn--primary btn--sm" style="flex:1;" @click="jumpToBooking({ serviceId: svc.id })">{{ t.services.bookThis }}</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div style="text-align:center; margin-top:2rem; display:flex; justify-content:center; gap:0.85rem; flex-wrap:wrap;">
+                        <button type="button" class="btn btn--primary" @click="navigate('/services')">
+                            {{ lang === 'ar' ? 'عرض جميع الخدمات والباقات ←' : 'View All Services & Packages →' }}
                         </button>
-                    </article>
+                        <button type="button" class="btn btn--outline" @click="navigate('/cases')">
+                            {{ lang === 'ar' ? 'شاهد معرض قبل وبعد (٨ حالات) ←' : 'Explore Before & After Gallery →' }}
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Smart Multi-Branch Appointment Booking -->
-        <section id="booking" class="section section--alt">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow">{{ t.booking.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.booking.title }}</h2>
-                    <p class="section-subtitle">{{ t.booking.sub }}</p>
-                </div>
-                <SmartBookingSection
-                    :lang="lang"
-                    :t="t"
-                    :branches="data.branches"
-                    :services="data.services"
-                    :doctors="data.doctors"
-                    :preselect="bookingPreselect"
-                />
-            </div>
-        </section>
-
-        <!-- 3 Branches Hub -->
-        <section id="branches" class="section">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow">{{ t.branches.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.branches.title }}</h2>
-                    <p class="section-subtitle">{{ t.branches.sub }}</p>
-                </div>
-
-                <div class="grid-3">
-                    <article v-for="b in data.branches" :key="b.id" class="card">
-                        <span class="eyebrow" style="margin-bottom:0.75rem;">📍 {{ lang === 'ar' ? b.name_ar : b.name_en }}</span>
-                        <h3 style="font-size:1.12rem; color:var(--teal-900); margin-bottom:0.5rem;">{{ lang === 'ar' ? b.address_ar : b.address_en }}</h3>
-                        <p style="font-size:0.86rem; color:var(--ink-500); margin-bottom:0.65rem;">🕒 {{ lang === 'ar' ? b.working_hours_ar : b.working_hours_en }}</p>
-                        <p style="font-size:1rem; font-weight:800; color:var(--gold-600); margin-bottom:1.25rem;" dir="ltr">{{ b.phone }}</p>
-                        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-                            <a :href="`tel:${b.phone}`" class="btn btn--primary btn--sm" style="flex:1;">{{ t.branches.call }}</a>
-                            <a :href="`https://wa.me/${b.whatsapp}`" target="_blank" rel="noopener" class="btn btn--whatsapp btn--sm" style="flex:1;">{{ t.branches.whatsapp }}</a>
-                            <a v-if="b.map_url" :href="b.map_url" target="_blank" rel="noopener" class="btn btn--outline btn--sm" style="width:100%;">{{ t.branches.directions }} ↗</a>
+            <!-- Clinic Suite Showcase + Final CTA -->
+            <section class="section section--alt" style="padding-block:3.5rem 5rem;">
+                <div class="container">
+                    <div class="clinic-showcase-banner">
+                        <img src="/images/brand/suite-atelier.jpg" alt="جناح العلاج — عيادات الحياة لطب الأسنان" />
+                        <div class="clinic-showcase-overlay">
+                            <span class="eyebrow eyebrow--dark">✦ {{ lang === 'ar' ? 'جولة داخل عيادات الحياة' : 'Inside Al-Hayat Dental Clinics' }}</span>
+                            <h2 class="editorial-title" style="font-size:clamp(1.75rem, 3vw, 2.6rem); font-weight:700; margin-bottom:0.65rem;">
+                                {{ lang === 'ar' ? 'مكان مصمم ليمنحك الهدوء والثقة التامة' : 'An Architectural Space Designed for Calm & Confidence' }}
+                            </h2>
+                            <p style="max-width:640px; color:rgba(255,255,255,0.86); margin-bottom:1.25rem;">
+                                {{ lang === 'ar' ? 'غرف علاج معقمة بأحدث التقنيات الأوروبية وإضاءة هادئة وتجهيزات رقمية متكاملة في الشيخ زايد و6 أكتوبر والمهندسين.' : 'European Class-B sterilized suites with serene daylight and digital precision across Sheikh Zayed, 6th of October, and Mohandessin.' }}
+                            </p>
+                            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                                <button type="button" class="btn btn--gold" @click="navigate('/booking')">{{ t.hero.ctaBook }}</button>
+                                <button type="button" class="btn btn--ghost-light" @click="navigate('/branches')">{{ t.nav.branches }}</button>
+                            </div>
                         </div>
-                    </article>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </main>
 
-        <!-- Footer with Official Logo -->
+        <!-- =================================================================
+             PAGE 2: SERVICES & PACKAGES (/services)
+             ================================================================= -->
+        <main v-else-if="currentPath === '/services'">
+            <section class="page-hero">
+                <div class="container">
+                    <div class="page-breadcrumb">
+                        <button type="button" @click="navigate('/')">{{ t.nav.home }}</button>
+                        <span>/</span>
+                        <span>{{ t.nav.services }}</span>
+                    </div>
+                    <h1 class="section-title editorial-title">{{ t.services.title }}</h1>
+                    <p class="section-subtitle" style="max-width:680px;">{{ t.services.sub }}</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="grid-3">
+                        <article v-for="svc in data.services" :key="svc.id" class="card service-card">
+                            <div class="service-media">
+                                <img :src="svc.image_url || '/images/official/interior-suite-enhanced.jpg'" :alt="lang === 'ar' ? svc.name_ar : svc.name_en" />
+                                <span class="service-pill">{{ lang === 'ar' ? svc.visits_ar : svc.visits_en }}</span>
+                            </div>
+                            <div class="service-body">
+                                <h3>{{ lang === 'ar' ? svc.name_ar : svc.name_en }}</h3>
+                                <p>{{ lang === 'ar' ? svc.short_desc_ar : svc.short_desc_en }}</p>
+                                <div class="service-meta">
+                                    <span>⏱ {{ lang === 'ar' ? svc.duration_ar : svc.duration_en }}</span>
+                                    <span style="color:var(--gold-600);">✦ {{ lang === 'ar' ? 'خطة مخصصة بعد التقييم' : 'Tailored After Exam' }}</span>
+                                </div>
+                                <div class="service-actions">
+                                    <button type="button" class="btn btn--outline btn--sm" style="flex:1;" @click="activeService = svc">{{ t.services.details }}</button>
+                                    <button type="button" class="btn btn--primary btn--sm" style="flex:1;" @click="jumpToBooking({ serviceId: svc.id })">{{ t.services.bookThis }}</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section--alt">
+                <div class="container">
+                    <CostInstallmentCalculator :lang="lang" :branches="data.branches" @book-quote="jumpToBooking" />
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <span class="eyebrow">{{ t.packages.eyebrow }}</span>
+                        <h2 class="section-title editorial-title">{{ t.packages.title }}</h2>
+                        <p class="section-subtitle">{{ t.packages.sub }}</p>
+                    </div>
+                    <div class="grid-3">
+                        <article v-for="pkg in data.packages" :key="pkg.id" class="card package-card" :class="{ 'is-popular': pkg.is_popular }">
+                            <span v-if="pkg.badge_ar" class="package-badge">{{ lang === 'ar' ? pkg.badge_ar : pkg.badge_en }}</span>
+                            <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:0.35rem;">{{ lang === 'ar' ? pkg.name_ar : pkg.name_en }}</h3>
+                            <p style="font-size:0.9rem; opacity:0.82;">{{ lang === 'ar' ? pkg.subtitle_ar : pkg.subtitle_en }}</p>
+                            <div class="package-price">{{ lang === 'ar' ? pkg.price_label_ar : pkg.price_label_en }}</div>
+                            <ul class="feature-list">
+                                <li v-for="(feat, i) in (lang === 'ar' ? pkg.features_ar : pkg.features_en)" :key="i">
+                                    <span class="check-dot">✓</span>
+                                    <span>{{ feat }}</span>
+                                </li>
+                            </ul>
+                            <button type="button" class="btn" :class="pkg.is_popular ? 'btn--gold' : 'btn--primary'" style="width:100%;" @click="jumpToBooking({ notes: lang === 'ar' ? pkg.name_ar : pkg.name_en })">
+                                {{ t.packages.choose }}
+                            </button>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- =================================================================
+             PAGE 3: DOCTORS & IDENTITY (/doctors)
+             ================================================================= -->
+        <main v-else-if="currentPath === '/doctors'">
+            <section class="page-hero">
+                <div class="container">
+                    <div class="page-breadcrumb">
+                        <button type="button" @click="navigate('/')">{{ t.nav.home }}</button>
+                        <span>/</span>
+                        <span>{{ t.nav.doctors }}</span>
+                    </div>
+                    <h1 class="section-title editorial-title">{{ t.doctors.title }}</h1>
+                    <p class="section-subtitle" style="max-width:680px;">{{ t.doctors.sub }}</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="grid-3">
+                        <article v-for="doc in data.doctors" :key="doc.id" class="card doctor-card">
+                            <div class="doctor-photo">
+                                <img :src="doc.avatar_url || '/images/official/interior-suite-enhanced.jpg'" :alt="lang === 'ar' ? doc.name_ar : doc.name_en" />
+                            </div>
+                            <div class="doctor-body">
+                                <span class="doctor-cred">{{ doc.credentials }} • +{{ doc.experience_years }} {{ t.doctors.yearsExp }}</span>
+                                <h3 style="font-size:1.25rem; color:var(--teal-900); font-weight:800;">{{ lang === 'ar' ? doc.name_ar : doc.name_en }}</h3>
+                                <p style="font-size:0.86rem; font-weight:700; color:var(--teal-700); margin-bottom:0.7rem;">{{ lang === 'ar' ? doc.title_ar : doc.title_en }}</p>
+                                <p style="font-size:0.88rem; color:var(--ink-500); margin-bottom:0.9rem; flex:1;">{{ lang === 'ar' ? doc.bio_ar : doc.bio_en }}</p>
+                                <div v-if="doctorQuote(doc.id)" style="padding:0.75rem 0.9rem; border-radius:12px; background:var(--bg-ivory); border-inline-start:3px solid var(--gold-500); margin-bottom:1rem; font-size:0.8rem; color:var(--ink-700);">
+                                    <div style="color:var(--gold-500); font-size:0.74rem; margin-bottom:0.15rem;">★★★★★ • Google</div>
+                                    <div>“{{ doctorQuote(doc.id)[lang] }}”</div>
+                                    <strong style="display:block; font-size:0.74rem; color:var(--teal-950); margin-top:0.2rem;">— {{ doctorQuote(doc.id).author }}</strong>
+                                </div>
+                                <button type="button" class="btn btn--primary btn--sm" style="width:100%;" @click="jumpToBooking({ doctorId: doc.id, branchId: doc.primary_branch_id })">
+                                    {{ t.doctors.bookDoctor }} {{ lang === 'ar' ? doc.name_ar : doc.name_en }}
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section--alt">
+                <div class="container">
+                    <BrandMaisonShowcase :lang="lang" />
+                </div>
+            </section>
+        </main>
+
+        <!-- =================================================================
+             PAGE 4: BEFORE & AFTER GALLERY + SMILE QUIZ (/cases)
+             ================================================================= -->
+        <main v-else-if="currentPath === '/cases'">
+            <section class="page-hero">
+                <div class="container">
+                    <div class="page-breadcrumb">
+                        <button type="button" @click="navigate('/')">{{ t.nav.home }}</button>
+                        <span>/</span>
+                        <span>{{ t.nav.cases }}</span>
+                    </div>
+                    <h1 class="section-title editorial-title">{{ t.cases.title }}</h1>
+                    <p class="section-subtitle" style="max-width:680px;">{{ t.cases.sub }}</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="filter-tabs">
+                        <button v-for="cat in caseCategories" :key="cat" type="button" class="filter-tab" :class="{ 'is-active': activeCaseFilter === cat }" @click="activeCaseFilter = cat">
+                            {{ t.cases.filters[cat] }}
+                        </button>
+                    </div>
+
+                    <div class="grid-3">
+                        <article v-for="c in filteredCases" :key="c.id" class="card ba-card">
+                            <BeforeAfterSlider :before-image="c.before_image_url" :after-image="c.after_image_url" :before-label="t.cases.before" :after-label="t.cases.after" />
+                            <div class="ba-info">
+                                <strong style="display:block; font-size:1.05rem; color:var(--teal-900); margin-bottom:0.4rem;">{{ lang === 'ar' ? c.title_ar : c.title_en }}</strong>
+                                <p style="font-size:0.88rem; color:var(--ink-500); margin-bottom:1rem;">{{ lang === 'ar' ? c.summary_ar : c.summary_en }}</p>
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+                                    <span v-if="c.doctor" style="font-size:0.82rem; font-weight:700; color:var(--teal-800);">{{ lang === 'ar' ? c.doctor.name_ar : c.doctor.name_en }}</span>
+                                    <button type="button" class="btn btn--outline btn--sm" @click="jumpToBooking({ notes: lang === 'ar' ? c.title_ar : c.title_en })">{{ t.cases.bookSimilar }}</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section--alt">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <span class="eyebrow">{{ t.quiz.eyebrow }}</span>
+                        <h2 class="section-title editorial-title">{{ t.quiz.title }}</h2>
+                        <p class="section-subtitle">{{ t.quiz.sub }}</p>
+                    </div>
+                    <SmileAdvisorQuiz :lang="lang" :t="t" @book-recommended="handleQuizRecommendation" />
+                </div>
+            </section>
+        </main>
+
+        <!-- =================================================================
+             PAGE 5: GLOBAL DENTAL TOURISM (/tourism)
+             ================================================================= -->
+        <main v-else-if="currentPath === '/tourism'">
+            <section class="section section--dark" style="padding-top:4rem;">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <span class="eyebrow eyebrow--dark">✈️ {{ lang === 'ar' ? 'وجهة عالمية لطب الأسنان في القاهرة' : 'International Dental Destination — Cairo' }}</span>
+                        <h1 class="section-title editorial-title">
+                            {{ lang === 'ar' ? 'ابتسامة بمواصفات سويسرية.. في قلب القاهرة' : 'Swiss-Grade Dentistry in the Heart of Cairo' }}
+                        </h1>
+                        <p class="section-subtitle">
+                            {{ lang === 'ar' ? 'نستقبل ضيوفنا من الخليج وأوروبا وأمريكا بخطة علاجية دقيقة في ٥ أيام فقط مع جواز الضمان السويسري.' : 'Welcoming international guests from the Gulf, Europe, and North America with a precision 5-day VIP smile protocol.' }}
+                        </p>
+                    </div>
+                    <GlobalTourismHub :lang="lang" :branches="data.branches" />
+                </div>
+            </section>
+
+            <section class="section section--alt" style="overflow:hidden;">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <span class="eyebrow">★★★★★ {{ t.reviews.eyebrow }}</span>
+                        <h2 class="section-title editorial-title">{{ t.reviews.title }}</h2>
+                    </div>
+                </div>
+                <ReviewsMarquee :reviews="data.reviews" :lang="lang" />
+            </section>
+        </main>
+
+        <!-- =================================================================
+             PAGE 6: SMART BOOKING (/booking)
+             ================================================================= -->
+        <main v-else-if="currentPath === '/booking'">
+            <section class="page-hero">
+                <div class="container">
+                    <div class="page-breadcrumb">
+                        <button type="button" @click="navigate('/')">{{ t.nav.home }}</button>
+                        <span>/</span>
+                        <span>{{ t.nav.book }}</span>
+                    </div>
+                    <h1 class="section-title editorial-title">{{ t.booking.title }}</h1>
+                    <p class="section-subtitle" style="max-width:680px;">{{ t.booking.sub }}</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <SmartBookingSection :lang="lang" :t="t" :branches="data.branches" :services="data.services" :doctors="data.doctors" :preselect="bookingPreselect" />
+                </div>
+            </section>
+        </main>
+
+        <!-- =================================================================
+             PAGE 7: BRANCHES & CONTACT (/branches)
+             ================================================================= -->
+        <main v-else-if="currentPath === '/branches'">
+            <section class="page-hero">
+                <div class="container">
+                    <div class="page-breadcrumb">
+                        <button type="button" @click="navigate('/')">{{ t.nav.home }}</button>
+                        <span>/</span>
+                        <span>{{ t.nav.branches }}</span>
+                    </div>
+                    <h1 class="section-title editorial-title">{{ t.branches.title }}</h1>
+                    <p class="section-subtitle" style="max-width:680px;">{{ t.branches.sub }}</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="grid-3">
+                        <article v-for="b in data.branches" :key="b.id" class="card">
+                            <span class="eyebrow" style="margin-bottom:0.75rem;">📍 {{ lang === 'ar' ? b.name_ar : b.name_en }}</span>
+                            <h3 style="font-size:1.12rem; color:var(--teal-900); margin-bottom:0.5rem;">{{ lang === 'ar' ? b.address_ar : b.address_en }}</h3>
+                            <p style="font-size:0.86rem; color:var(--ink-500); margin-bottom:0.65rem;">🕒 {{ lang === 'ar' ? b.working_hours_ar : b.working_hours_en }}</p>
+                            <p style="font-size:1rem; font-weight:800; color:var(--gold-600); margin-bottom:1.25rem;" dir="ltr">{{ b.phone }}</p>
+                            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                                <a :href="`tel:${b.phone}`" class="btn btn--primary btn--sm" style="flex:1;">{{ t.branches.call }}</a>
+                                <a :href="`https://wa.me/${b.whatsapp}`" target="_blank" rel="noopener" class="btn btn--whatsapp btn--sm" style="flex:1;">{{ t.branches.whatsapp }}</a>
+                                <a v-if="b.map_url" :href="b.map_url" target="_blank" rel="noopener" class="btn btn--outline btn--sm" style="width:100%;">{{ t.branches.directions }} ↗</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
         <footer class="site-footer">
             <div class="container">
                 <div class="footer-grid">
@@ -441,16 +550,17 @@
                             <img src="/images/official/logo-luxury.jpg" alt="عيادات الحياة لطب الأسنان" class="brand-logo-img" />
                             <strong style="font-size:1.25rem; color:#fff;">{{ t.brandName }}</strong>
                         </div>
-                        <p style="font-size:0.9rem; color:rgba(255,255,255,0.72); max-width:360px; margin-bottom:1.25rem;">{{ t.footer.about }}</p>
+                        <p style="font-size:0.9rem; color:rgba(255,255,255,0.72); max-width:360px;">{{ t.footer.about }}</p>
                     </div>
                     <div>
                         <strong style="color:var(--gold-400); display:block; margin-bottom:0.85rem;">{{ t.footer.linksTitle }}</strong>
                         <ul style="list-style:none; display:flex; flex-direction:column; gap:0.55rem; font-size:0.9rem;">
-                            <li><a href="#services">{{ t.nav.services }}</a></li>
-                            <li><a href="#calculator">{{ lang === 'ar' ? 'مُصمّم خطتك العلاجية' : 'Treatment Plan Builder' }}</a></li>
-                            <li><a href="#global-tourism">{{ lang === 'ar' ? 'السياحة العلاجية العالمية' : 'Global Dental Tourism' }}</a></li>
-                            <li><a href="#cases">{{ t.nav.cases }}</a></li>
-                            <li><a href="#booking">{{ t.nav.book }}</a></li>
+                            <li><a href="/" @click.prevent="navigate('/')">{{ t.nav.home }}</a></li>
+                            <li><a href="/doctors" @click.prevent="navigate('/doctors')">{{ t.nav.doctors }}</a></li>
+                            <li><a href="/services" @click.prevent="navigate('/services')">{{ t.nav.services }}</a></li>
+                            <li><a href="/cases" @click.prevent="navigate('/cases')">{{ t.nav.cases }}</a></li>
+                            <li><a href="/tourism" @click.prevent="navigate('/tourism')">{{ lang === 'ar' ? 'السياحة العلاجية' : 'Global Dental Tourism' }}</a></li>
+                            <li><a href="/booking" @click.prevent="navigate('/booking')">{{ t.nav.book }}</a></li>
                         </ul>
                     </div>
                     <div>
@@ -466,7 +576,7 @@
                 </div>
                 <div class="footer-bottom">
                     <span>{{ t.footer.rights }}</span>
-                    <span>Laravel + Vue 3 + MySQL • Global Dental Platform</span>
+                    <span>Al-Hayat Dental Clinics • Cairo</span>
                 </div>
             </div>
         </footer>
@@ -478,14 +588,7 @@
                     <strong style="display:block; font-size:0.95rem;">{{ t.whatsappFab.title }}</strong>
                     <span style="font-size:0.78rem; opacity:0.8;">{{ t.whatsappFab.sub }}</span>
                 </div>
-                <a
-                    v-for="b in data.branches"
-                    :key="b.id"
-                    :href="`https://wa.me/${b.whatsapp}`"
-                    target="_blank"
-                    rel="noopener"
-                    class="whatsapp-branch-link"
-                >
+                <a v-for="b in data.branches" :key="b.id" :href="`https://wa.me/${b.whatsapp}`" target="_blank" rel="noopener" class="whatsapp-branch-link">
                     <span>{{ lang === 'ar' ? b.name_ar : b.name_en }}</span>
                     <span style="color:#1FA855;" dir="ltr">{{ b.phone }} ↗</span>
                 </a>
@@ -497,13 +600,7 @@
         </div>
 
         <!-- Service Details Modal -->
-        <ServiceDetailModal
-            :service="activeService"
-            :lang="lang"
-            :t="t"
-            @close="activeService = null"
-            @book="bookFromModal"
-        />
+        <ServiceDetailModal :service="activeService" :lang="lang" :t="t" @close="activeService = null" @book="bookFromModal" />
     </div>
 </template>
 
@@ -523,9 +620,17 @@ import ServiceDetailModal from './components/ServiceDetailModal.vue';
 import SmartBookingSection from './components/SmartBookingSection.vue';
 import SmileAdvisorQuiz from './components/SmileAdvisorQuiz.vue';
 
+const VALID_PATHS = ['/', '/services', '/doctors', '/cases', '/tourism', '/booking', '/branches', '/admin'];
+
+function normalizePath(raw) {
+    let p = (raw || '/').replace(/\/+$/, '') || '/';
+    if (p.startsWith('/en')) p = p.slice(3) || '/';
+    if (p.startsWith('/ar')) p = p.slice(3) || '/';
+    return VALID_PATHS.includes(p) ? p : '/';
+}
+
 const lang = ref(window.location.pathname.startsWith('/en') ? 'en' : 'ar');
-const currency = ref('EGP');
-const isAdminRoute = ref(window.location.pathname.startsWith('/admin'));
+const currentPath = ref(normalizePath(window.location.pathname));
 const isMobile = ref(window.matchMedia('(max-width: 768px)').matches);
 const scrolled = ref(false);
 const mobileOpen = ref(false);
@@ -533,24 +638,6 @@ const waOpen = ref(false);
 const activeService = ref(null);
 const activeCaseFilter = ref('all');
 const bookingPreselect = ref({});
-
-const CURRENCY_RATES = {
-    EGP: { rate: 1, symbol: 'ج.م', enSymbol: 'EGP' },
-    SAR: { rate: 0.075, symbol: 'ر.س', enSymbol: 'SAR' },
-    AED: { rate: 0.073, symbol: 'د.إ', enSymbol: 'AED' },
-    USD: { rate: 0.02, symbol: '$', enSymbol: '$' },
-    EUR: { rate: 0.0185, symbol: '€', enSymbol: '€' },
-};
-
-function formatMoney(egpAmount) {
-    const cfg = CURRENCY_RATES[currency.value] || CURRENCY_RATES.EGP;
-    const converted = Math.round(egpAmount * cfg.rate);
-    const formatted = converted.toLocaleString();
-    if (currency.value === 'USD' || currency.value === 'EUR') {
-        return `${cfg.symbol}${formatted}`;
-    }
-    return `${formatted} ${lang.value === 'ar' ? cfg.symbol : cfg.enSymbol}`;
-}
 
 const data = reactive({
     clinic: { google_rating: 4.8, years_experience: 15, happy_smiles: 12400 },
@@ -601,23 +688,23 @@ watch(
     { immediate: true }
 );
 
+function navigate(path) {
+    const clean = normalizePath(path);
+    currentPath.value = clean;
+    mobileOpen.value = false;
+    if (window.location.pathname !== clean) {
+        window.history.pushState({}, '', clean);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function toggleLang() {
     lang.value = lang.value === 'ar' ? 'en' : 'ar';
 }
 
-function openAdmin() {
-    isAdminRoute.value = true;
-    window.history.pushState({}, '', '/admin');
-}
-
-function closeAdmin() {
-    isAdminRoute.value = false;
-    window.history.pushState({}, '', '/');
-}
-
 function jumpToBooking(preselect = {}) {
     bookingPreselect.value = { ...preselect };
-    document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+    navigate('/booking');
 }
 
 function bookFromModal(svc) {
@@ -634,6 +721,11 @@ function onScroll() {
     scrolled.value = window.scrollY > 18;
 }
 
+function onPopState() {
+    currentPath.value = normalizePath(window.location.pathname);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
 let mobileMq;
 function handleMediaChange(e) {
     isMobile.value = e.matches;
@@ -641,6 +733,7 @@ function handleMediaChange(e) {
 
 onMounted(async () => {
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('popstate', onPopState);
     mobileMq = window.matchMedia('(max-width: 768px)');
     isMobile.value = mobileMq.matches;
     mobileMq.addEventListener('change', handleMediaChange);
@@ -650,6 +743,7 @@ onMounted(async () => {
 
 onUnmounted(() => {
     window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('popstate', onPopState);
     if (mobileMq) mobileMq.removeEventListener('change', handleMediaChange);
 });
 </script>
