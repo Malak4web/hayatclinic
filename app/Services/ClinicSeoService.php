@@ -185,7 +185,96 @@ class ClinicSeoService
             }
         }
 
-        // Dental Tourism landing route
+        // Dedicated Multi-Page Routes (/services, /doctors, /cases, /tourism, /booking, /branches)
+        $staticRoutes = [
+            '/services' => [
+                'title_ar' => 'خدمات تجميل وزراعة الأسنان | ابتسامة هوليوود، فينيرز E-Max، زراعة 3D — عيادات الحياة',
+                'title_en' => 'Cosmetic & Implant Dental Services | Hollywood Smile, E-Max Veneers & 3D Implants — Al-Hayat',
+                'desc_ar' => 'تعرّف على جميع خدمات عيادات الحياة لطب الأسنان: ابتسامة هوليوود الرقمية، فينيرز E-Max السويسرية، زراعة الأسنان الموجهة CBCT، تبييض الليزر، تركيبات الزيركون، وعلاج الجذور الميكروسكوبي.',
+                'desc_en' => 'Explore all treatments at Al-Hayat Dental Clinics: 3D Digital Hollywood Smile, Swiss E-Max veneers, CBCT-guided dental implants, cold-light laser whitening, Zirconia crowns, and microscopic endodontics.',
+                'kw_ar' => 'خدمات طب الأسنان مصر, ابتسامة هوليوود, فينيرز E-Max, زراعة الأسنان الموجهة, تبييض الأسنان بالليزر, تركيبات الزيركون, علاج العصب',
+                'kw_en' => 'dental services Egypt, Hollywood smile Cairo, E-Max veneers Egypt, 3D dental implants, laser teeth whitening, zirconia crowns',
+                'h1_ar' => 'خدمات وتخصصات عيادات الحياة لطب الأسنان',
+                'h1_en' => 'Dental Services & Treatments — Al-Hayat Dental Clinics',
+                'crumb_ar' => 'الخدمات',
+                'crumb_en' => 'Services',
+            ],
+            '/doctors' => [
+                'title_ar' => 'فريق أطباء واستشاريي عيادات الحياة لطب الأسنان (أعضاء AACD & ESDI)',
+                'title_en' => 'Senior Dental Specialists & Consultants (AACD & ESDI) | Al-Hayat Dental Clinics',
+                'desc_ar' => 'تعرّف على نخبة استشاريي طب الأسنان في مصر: د. وسام الدين محمد (عضو AACD)، د. غسان محمد عوض (عضو ESDI)، ود. عمار حسن بخبرة تتجاوز 15 عاماً في التجميل والزراعة.',
+                'desc_en' => 'Meet Egypt’s leading dental specialists: Dr. Wessam El-Din Mohamed (AACD), Dr. Ghassan Mohamed Awad (ESDI), and Dr. Ammar Hassan — over 15 years of aesthetic & implant excellence.',
+                'kw_ar' => 'دكتور وسام الدين محمد, دكتور غسان محمد عوض, دكتور عمار حسن, أفضل دكتور أسنان في الشيخ زايد, أفضل دكتور زراعة أسنان في مصر',
+                'kw_en' => 'Dr Wessam El-Din Mohamed, Dr Ghassan Mohamed Awad, Dr Ammar Hassan, best cosmetic dentist Egypt, AACD dentist Cairo',
+                'h1_ar' => 'فريق الأطباء والاستشاريين — عيادات الحياة',
+                'h1_en' => 'Our Senior Dental Consultants — Al-Hayat Dental Clinics',
+                'crumb_ar' => 'الأطباء',
+                'crumb_en' => 'Doctors',
+            ],
+            '/cases' => [
+                'title_ar' => 'معرض نتائج قبل وبعد (حالات حقيقية بدون فلاتر) | عيادات الحياة لطب الأسنان',
+                'title_en' => 'Real Before & After Dental Transformations | Al-Hayat Dental Clinics Egypt',
+                'desc_ar' => 'شاهد نتائج حقيقية لحالات ابتسامة هوليوود، فينيرز E-Max السويسرية، وزراعة الأسنان في عيادات الحياة بدون فلاتر.',
+                'desc_en' => 'Inspect authentic, unfiltered before-and-after Hollywood Smile, Swiss E-Max veneers, and dental implant transformations crafted at Al-Hayat Dental Clinics.',
+                'kw_ar' => 'قبل وبعد ابتسامة هوليوود, نتائج فينيرز الأسنان, صور زراعة الأسنان قبل وبعد, حالات عيادات الحياة',
+                'kw_en' => 'Hollywood smile before and after Egypt, E-Max veneers results Cairo, dental implants before after',
+                'h1_ar' => 'معرض التحولات الحقيقية (قبل وبعد) — عيادات الحياة',
+                'h1_en' => 'Real Before & After Smile Gallery — Al-Hayat Dental Clinics',
+                'crumb_ar' => 'قبل وبعد',
+                'crumb_en' => 'Before & After',
+            ],
+            '/tourism' => [
+                'title_ar' => 'السياحة العلاجية لطب الأسنان في مصر | عيادات الحياة — القاهرة والشيخ زايد',
+                'title_en' => 'Luxury Dental Tourism in Cairo, Egypt | Al-Hayat Dental Clinics (5-Day VIP Protocol)',
+                'desc_ar' => 'احصل على ابتسامة هوليوود أو زراعة الأسنان في القاهرة خلال 5 إلى 7 أيام بأعلى الخامات السويسرية والألمانية مع استقبال وتنسيق كامل لضيوف الخليج وأوروبا.',
+                'desc_en' => 'Transform your smile in Cairo in 5–7 days with Swiss E-Max veneers and 3D guided implants at Al-Hayat Dental Clinics. VIP concierge for Gulf, UK & European guests.',
+                'kw_ar' => 'السياحة العلاجية في مصر, تجميل الأسنان في مصر للسعوديين, ابتسامة هوليوود في القاهرة, زراعة الأسنان في مصر للخليج',
+                'kw_en' => 'dental tourism Egypt, Hollywood Smile Cairo, E-Max veneers Egypt, dental implants Cairo, best dentist in Egypt',
+                'h1_ar' => 'السياحة العلاجية لطب الأسنان في مصر — عيادات الحياة',
+                'h1_en' => 'Luxury Dental Tourism in Cairo — Al-Hayat Dental Clinics',
+                'crumb_ar' => 'السياحة العلاجية',
+                'crumb_en' => 'Dental Tourism',
+            ],
+            '/booking' => [
+                'title_ar' => 'احجز موعدك الآن أونلاين | عيادات الحياة لطب الأسنان (الشيخ زايد، 6 أكتوبر، المهندسين)',
+                'title_en' => 'Book Your Dental Appointment Online | Al-Hayat Dental Clinics Cairo',
+                'desc_ar' => 'احجز موعدك فوراً في أقرب فرع لعيادات الحياة لطب الأسنان في الشيخ زايد (تريفيوم مول)، 6 أكتوبر (سيلا مول)، أو المهندسين (29 شارع شهاب) باختيار الطبيب والميعاد المناسب.',
+                'desc_en' => 'Book your visit instantly online at Al-Hayat Dental Clinics in Sheikh Zayed, 6th of October, or Mohandessin. Select your specialist and live available time slot.',
+                'kw_ar' => 'حجز دكتور أسنان الشيخ زايد, حجز عيادة أسنان 6 أكتوبر, حجز عيادة أسنان المهندسين, رقم عيادات الحياة للأسنان',
+                'kw_en' => 'book dentist Sheikh Zayed, book dental clinic 6th of October, dentist appointment Cairo',
+                'h1_ar' => 'احجز موعدك في عيادات الحياة لطب الأسنان',
+                'h1_en' => 'Book Your Visit — Al-Hayat Dental Clinics',
+                'crumb_ar' => 'احجز الآن',
+                'crumb_en' => 'Book Now',
+            ],
+            '/branches' => [
+                'title_ar' => 'فروع عيادات الحياة لطب الأسنان | الشيخ زايد، 6 أكتوبر، المهندسين — العناوين والأرقام',
+                'title_en' => 'Al-Hayat Dental Clinics Branches | Sheikh Zayed, 6th of October & Mohandessin',
+                'desc_ar' => 'عناوين وأرقام ومواعيد فروع عيادات الحياة لطب الأسنان: الشيخ زايد (تريفيوم مول — 01275369963)، 6 أكتوبر (سيلا مول — 01003388715)، والمهندسين (29 شارع شهاب — 01112250005).',
+                'desc_en' => 'Locations, phone numbers, and hours for Al-Hayat Dental Clinics: Sheikh Zayed (Trivium Mall), 6th of October (Sila Mall), and Mohandessin (29 Shehab Street).',
+                'kw_ar' => 'فروع عيادات الحياة للأسنان, عنوان عيادة أسنان تريفيوم مول الشيخ زايد, عيادة أسنان سيلا مول 6 أكتوبر, عيادة أسنان شارع شهاب المهندسين',
+                'kw_en' => 'Al-Hayat Dental Clinics locations, dentist Trivium Mall Sheikh Zayed, dentist Sila Mall 6th of October, dentist Shehab Street Mohandessin',
+                'h1_ar' => 'فروع عيادات الحياة في الشيخ زايد و6 أكتوبر والمهندسين',
+                'h1_en' => 'Our 3 Branches in Greater Cairo & Giza',
+                'crumb_ar' => 'الفروع',
+                'crumb_en' => 'Branches',
+            ],
+        ];
+
+        if (isset($staticRoutes[$logicalPath])) {
+            $r = $staticRoutes[$logicalPath];
+            return [
+                'title' => $lang === 'ar' ? $r['title_ar'] : $r['title_en'],
+                'description' => $lang === 'ar' ? $r['desc_ar'] : $r['desc_en'],
+                'keywords' => $lang === 'ar' ? $r['kw_ar'] : $r['kw_en'],
+                'ogImage' => $baseUrl . '/images/brand/reception-atelier.jpg',
+                'h1' => $lang === 'ar' ? $r['h1_ar'] : $r['h1_en'],
+                'intro' => $lang === 'ar' ? $r['desc_ar'] : $r['desc_en'],
+                'breadcrumbName' => $lang === 'ar' ? $r['crumb_ar'] : $r['crumb_en'],
+            ];
+        }
+
+        // Dental Tourism alias landing route
         if ($logicalPath === '/dental-tourism') {
             return [
                 'title' => $lang === 'ar'
@@ -558,13 +647,58 @@ class ClinicSeoService
                 ],
             ],
             [
-                'ar' => $baseUrl . '/dental-tourism',
-                'en' => $baseUrl . '/en/dental-tourism',
+                'ar' => $baseUrl . '/services',
+                'en' => $baseUrl . '/en/services',
+                'priority' => '0.95',
+                'changefreq' => 'weekly',
+                'images' => [
+                    ['loc' => $baseUrl . '/images/official/service-hollywood-luxury.jpg', 'title' => 'Digital Hollywood Smile — Al-Hayat Dental Clinics'],
+                    ['loc' => $baseUrl . '/images/official/service-implants.jpg', 'title' => '3D Guided Dental Implants — Al-Hayat Dental Clinics'],
+                ],
+            ],
+            [
+                'ar' => $baseUrl . '/doctors',
+                'en' => $baseUrl . '/en/doctors',
                 'priority' => '0.9',
+                'changefreq' => 'monthly',
+                'images' => [
+                    ['loc' => $baseUrl . '/images/official/dr-wessam-real.jpg', 'title' => 'Dr. Wessam El-Din Mohamed — AACD Member'],
+                    ['loc' => $baseUrl . '/images/official/dr-ghassan-real.jpg', 'title' => 'Dr. Ghassan Mohamed Awad — ESDI Member'],
+                ],
+            ],
+            [
+                'ar' => $baseUrl . '/cases',
+                'en' => $baseUrl . '/en/cases',
+                'priority' => '0.9',
+                'changefreq' => 'weekly',
+                'images' => [
+                    ['loc' => $baseUrl . '/images/official/ba-1-after.jpg', 'title' => 'Hollywood Smile Transformation — Al-Hayat Dental Clinics'],
+                ],
+            ],
+            [
+                'ar' => $baseUrl . '/tourism',
+                'en' => $baseUrl . '/en/tourism',
+                'priority' => '0.95',
                 'changefreq' => 'monthly',
                 'images' => [
                     ['loc' => $baseUrl . '/images/brand/suite-atelier.jpg', 'title' => 'Dental Tourism in Cairo — Al-Hayat Dental Clinics'],
                 ],
+            ],
+            [
+                'ar' => $baseUrl . '/branches',
+                'en' => $baseUrl . '/en/branches',
+                'priority' => '0.95',
+                'changefreq' => 'monthly',
+                'images' => [
+                    ['loc' => $baseUrl . '/images/brand/reception-atelier.jpg', 'title' => 'Al-Hayat Dental Clinics — Sheikh Zayed, 6th of October & Mohandessin'],
+                ],
+            ],
+            [
+                'ar' => $baseUrl . '/booking',
+                'en' => $baseUrl . '/en/booking',
+                'priority' => '0.9',
+                'changefreq' => 'weekly',
+                'images' => [],
             ],
             [
                 'ar' => $baseUrl . '/faq',

@@ -258,7 +258,7 @@
             <section class="section section--alt" style="padding-block:3.5rem 5rem;">
                 <div class="container">
                     <div class="clinic-showcase-banner">
-                        <img src="/images/brand/suite-atelier.jpg" alt="جناح العلاج — عيادات الحياة لطب الأسنان" />
+                        <img src="/images/brand/suite-atelier.jpg" alt="جناح العلاج المعقم في عيادات الحياة لطب الأسنان" loading="lazy" decoding="async" />
                         <div class="clinic-showcase-overlay">
                             <span class="eyebrow eyebrow--dark">✦ {{ lang === 'ar' ? 'جولة داخل عيادات الحياة' : 'Inside Al-Hayat Dental Clinics' }}</span>
                             <h2 class="editorial-title" style="font-size:clamp(1.75rem, 3vw, 2.6rem); font-weight:700; margin-bottom:0.65rem;">
@@ -272,6 +272,38 @@
                                 <button type="button" class="btn btn--ghost-light" @click="navigate('/branches')">{{ t.nav.branches }}</button>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AEO Clinical FAQ Section (Matches FAQPage JSON-LD for Google Rich Results & AI Search) -->
+            <section id="faq" class="section" aria-labelledby="home-faq-heading">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <span class="eyebrow">✦ {{ lang === 'ar' ? 'إجابات طبية دقيقة' : 'Direct Clinical Answers' }}</span>
+                        <h2 id="home-faq-heading" class="section-title editorial-title">
+                            {{ lang === 'ar' ? 'الأسئلة الشائعة حول تجميل وزراعة الأسنان' : 'Frequently Asked Questions' }}
+                        </h2>
+                        <p class="section-subtitle">
+                            {{ lang === 'ar' ? 'إجابات مباشرة من استشاريي عيادات الحياة حول ابتسامة هوليوود، عدسات E-Max، زراعة الأسنان الموجهة، ومواعيد فروعنا.' : 'Clear, evidence-based answers from our AACD & ESDI specialists on Hollywood Smile, Swiss E-Max veneers, 3D implants, and branch appointments.' }}
+                        </p>
+                    </div>
+                    <div style="max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:0.85rem;">
+                        <details
+                            v-for="(item, idx) in faqItems"
+                            :key="idx"
+                            class="card"
+                            style="padding:1.15rem 1.35rem; cursor:pointer;"
+                            :open="idx === 0"
+                        >
+                            <summary style="font-weight:800; font-size:1.02rem; color:var(--teal-900); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+                                <span>{{ item.q }}</span>
+                                <span style="color:var(--gold-600); font-size:1.1rem;" aria-hidden="true">✦</span>
+                            </summary>
+                            <p style="margin-top:0.75rem; font-size:0.93rem; line-height:1.8; color:var(--ink-600);">
+                                {{ item.a }}
+                            </p>
+                        </details>
                     </div>
                 </div>
             </section>
@@ -655,6 +687,110 @@ const data = reactive({
 const t = computed(() => translations[lang.value]);
 const caseCategories = ['all', 'hollywood', 'veneers', 'implants'];
 
+const FAQ_DATA = {
+    ar: [
+        {
+            q: 'ما هي فروع عيادات الحياة لطب الأسنان ومواعيد العمل؟',
+            a: 'تمتلك عيادات الحياة لطب الأسنان ٣ فروع رئيسية في القاهرة والجيزة: فرع الشيخ زايد (تريفيوم مول، المحور المركزي — 01275369963)، وفرع 6 أكتوبر (سيلا مول — 01003388715)، وفرع المهندسين (٢٩ شارع شهاب — 01112250005). مواعيد العمل من السبت إلى الخميس من ١٢ ظهراً (١ ظهراً بالمهندسين) حتى ١٠ مساءً.',
+        },
+        {
+            q: 'كم تستغرق ابتسامة هوليوود الرقمية في عيادات الحياة؟',
+            a: 'تستغرق ابتسامة هوليوود الرقمية من ٥ إلى ٧ أيام فقط خلال ٢ إلى ٣ زيارات، وتشمل المسح الرقمي ثلاثي الأبعاد (3D Intraoral Scan)، وتجربة البروفة الحية (Mock-up) قبل أي تحضير، ثم تثبيت عدسات E-Max السويسرية الأصلية.',
+        },
+        {
+            q: 'هل الفينيرز أو ابتسامة هوليوود تضر الأسنان الطبيعية؟',
+            a: 'لا؛ في عيادات الحياة نعتمد التحضير التحفظي المجهري تحت التكبير للحفاظ على طبقة مينا الأسنان الطبيعية، مع استخدام عدسات E-Max السويسرية فائقة الرقة والمقاومة للتصبغات لمدة ١٠ إلى ١٥ عاماً وأكثر.',
+        },
+        {
+            q: 'هل زراعة الأسنان الموجهة ثلاثية الأبعاد (CBCT) مؤلمة؟',
+            a: 'تتم زراعة الأسنان الموجهة بالأشعة ثلاثية الأبعاد CBCT تحت تخدير موضعي حديث بدون شق جراحي كبير وبلا ألم، وتستغرق الزرعة الواحدة ٣٠ إلى ٤٥ دقيقة فقط باستخدام زراعات سويسرية وألمانية معتمدة.',
+        },
+        {
+            q: 'ما الفرق بين عدسات الفينيرز (E-Max) وتيجان الزيركون؟',
+            a: 'عدسات E-Max قشور خزفية فائقة الرقة تُستخدم لتجميل الأسنان الأمامية وإغلاق الفراغات وتوحيد اللون بشفافية طبيعية، بينما تيجان الزيركون متعددة الطبقات توفر متانة عالية لتعويض الأسنان المتضررة أو فوق الزراعات بدون معدن.',
+        },
+        {
+            q: 'هل توفر عيادات الحياة خدمات السياحة العلاجية لضيوف الخليج وأوروبا؟',
+            a: 'نعم، نوفر برامج سياحة علاجية متكاملة في القاهرة خلال ٥ إلى ٧ أيام تشمل تخطيطاً مسبقاً قبل السفر، أولوية مواعيد متتالية، تنسيق الإقامة، ومتابعة مستمرة بعد العودة لضيوفنا من السعودية والإمارات والكويت وقطر وأوروبا.',
+        },
+        {
+            q: 'كم يستغرق تبييض الأسنان بالليزر وهل يسبب حساسية؟',
+            a: 'تستغرق جلسة تبييض الأسنان بالليزر البارد ٤٥ دقيقة فقط في زيارة واحدة وتمنح تفتيحاً آمناً حتى ٨ درجات مع طبقة حماية كاملة للثة وجل فلورايد مهدئ يمنع الحساسية.',
+        },
+        {
+            q: 'كيف أحجز موعداً في عيادات الحياة لطب الأسنان؟',
+            a: 'يمكنك الحجز الفوري عبر نموذج الحجز الإلكتروني على الموقع باختيار الفرع والخدمة والطبيب والميعاد المتاح، أو التواصل مباشرة عبر واتساب أو الهاتف مع فرع الشيخ زايد (01275369963) أو 6 أكتوبر (01003388715) أو المهندسين (01112250005).',
+        },
+    ],
+    en: [
+        {
+            q: 'Where are Al-Hayat Dental Clinics located in Egypt and what are the working hours?',
+            a: 'Al-Hayat Dental Clinics operates 3 luxury branches in Greater Cairo & Giza: Sheikh Zayed (Trivium Mall, Central Axis — +201275369963), 6th of October City (Sila Mall — +201003388715), and Mohandessin (29 Shehab Street — +201112250005). Open Saturday to Thursday from 12:00 PM (1:00 PM in Mohandessin) to 10:00 PM.',
+        },
+        {
+            q: 'How long does a Digital Hollywood Smile take at Al-Hayat Dental Clinics?',
+            a: 'A Digital Hollywood Smile is completed in 5 to 7 days across 2 to 3 visits, including 3D intraoral scanning, a live smile Mock-up preview before any tooth preparation, and final bonding of authentic Swiss E-Max veneers.',
+        },
+        {
+            q: 'Do porcelain E-Max veneers damage natural teeth?',
+            a: 'No. Our AACD-accredited specialists follow conservative, magnified minimally invasive preparation protocols to preserve healthy tooth enamel while delivering stain-resistant Swiss E-Max veneers designed to last 10–15+ years.',
+        },
+        {
+            q: 'Are 3D CBCT-guided dental implants painful?',
+            a: 'No. 3D CBCT-guided dental implant placement is performed comfortably under modern local anesthesia in 30–45 minutes per implant, avoiding large incisions and ensuring rapid recovery with Swiss and German titanium implants.',
+        },
+        {
+            q: 'What is the difference between E-Max veneers and Zirconia crowns?',
+            a: 'E-Max porcelain veneers are ultra-thin cosmetic shells ideal for front teeth aesthetics, gaps, and shade enhancement with lifelike translucency, whereas multi-layered metal-free Zirconia crowns provide superior strength for heavily restored teeth, bridges, and dental implants.',
+        },
+        {
+            q: 'Do you offer Dental Tourism packages in Cairo for international patients?',
+            a: 'Yes. Al-Hayat Dental Clinics offers dedicated 5–7 day dental tourism itineraries in Cairo for guests from Saudi Arabia, UAE, Kuwait, UK, and Europe, including remote pre-arrival planning, priority clinical scheduling, and post-treatment follow-up.',
+        },
+        {
+            q: 'How long does laser teeth whitening take and is it safe for sensitive teeth?',
+            a: 'Cold-light laser teeth whitening takes 45 minutes in a single visit and brightens teeth up to 8 shades safely, using a protective gingival barrier and soothing mineral desensitizers.',
+        },
+        {
+            q: 'How can I book an appointment at Al-Hayat Dental Clinics?',
+            a: 'You can book instantly online by selecting your preferred branch, treatment, specialist, and live time slot, or contact us directly via WhatsApp or phone for Sheikh Zayed (+201275369963), 6th of October (+201003388715), or Mohandessin (+201112250005).',
+        },
+    ],
+};
+
+const faqItems = computed(() => FAQ_DATA[lang.value] || FAQ_DATA.ar);
+
+const ROUTE_TITLES = {
+    '/': {
+        ar: 'عيادات الحياة لطب الأسنان | أفضل عيادة أسنان في الشيخ زايد و6 أكتوبر والمهندسين',
+        en: 'Al-Hayat Dental Clinics Egypt | Luxury Hollywood Smile, Veneers & Implants in Cairo',
+    },
+    '/services': {
+        ar: 'خدمات تجميل وزراعة الأسنان | ابتسامة هوليوود، فينيرز E-Max، زراعة 3D — عيادات الحياة',
+        en: 'Cosmetic & Implant Dental Services | Al-Hayat Dental Clinics Egypt',
+    },
+    '/doctors': {
+        ar: 'فريق أطباء واستشاريي عيادات الحياة لطب الأسنان (أعضاء AACD & ESDI)',
+        en: 'Senior Dental Specialists & Consultants (AACD & ESDI) | Al-Hayat Dental Clinics',
+    },
+    '/cases': {
+        ar: 'معرض نتائج قبل وبعد (حالات حقيقية بدون فلاتر) | عيادات الحياة لطب الأسنان',
+        en: 'Real Before & After Dental Transformations | Al-Hayat Dental Clinics Egypt',
+    },
+    '/tourism': {
+        ar: 'السياحة العلاجية لطب الأسنان في مصر | عيادات الحياة — القاهرة والشيخ زايد',
+        en: 'Luxury Dental Tourism in Cairo, Egypt | Al-Hayat Dental Clinics',
+    },
+    '/booking': {
+        ar: 'احجز موعدك الآن أونلاين | عيادات الحياة لطب الأسنان',
+        en: 'Book Your Dental Appointment Online | Al-Hayat Dental Clinics Cairo',
+    },
+    '/branches': {
+        ar: 'فروع عيادات الحياة لطب الأسنان | الشيخ زايد، 6 أكتوبر، المهندسين',
+        en: 'Al-Hayat Dental Clinics Branches | Sheikh Zayed, 6th of October & Mohandessin',
+    },
+};
+
 const DOCTOR_QUOTES = {
     1: {
         author: 'Rakia Ibrahim',
@@ -683,10 +819,14 @@ const filteredCases = computed(() => {
 });
 
 watch(
-    lang,
-    (val) => {
-        document.documentElement.lang = val;
+    [lang, currentPath],
+    ([val, path]) => {
+        document.documentElement.lang = val === 'ar' ? 'ar-EG' : 'en';
         document.documentElement.dir = val === 'ar' ? 'rtl' : 'ltr';
+        const titles = ROUTE_TITLES[path] || ROUTE_TITLES['/'];
+        if (path !== '/admin') {
+            document.title = titles[val] || titles.ar;
+        }
     },
     { immediate: true }
 );
@@ -695,14 +835,23 @@ function navigate(path) {
     const clean = normalizePath(path);
     currentPath.value = clean;
     mobileOpen.value = false;
-    if (window.location.pathname !== clean) {
-        window.history.pushState({}, '', clean);
+    const browserPath = lang.value === 'en' && clean !== '/admin'
+        ? (clean === '/' ? '/en' : '/en' + clean)
+        : clean;
+    if (window.location.pathname !== browserPath) {
+        window.history.pushState({}, '', browserPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function toggleLang() {
     lang.value = lang.value === 'ar' ? 'en' : 'ar';
+    if (currentPath.value !== '/admin') {
+        const browserPath = lang.value === 'en'
+            ? (currentPath.value === '/' ? '/en' : '/en' + currentPath.value)
+            : currentPath.value;
+        window.history.replaceState({}, '', browserPath);
+    }
 }
 
 function jumpToBooking(preselect = {}) {
