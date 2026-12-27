@@ -1597,6 +1597,18 @@ a {
     grid-column: span 2;
 }
 
+.bento-tile--full {
+    grid-column: 1 / -1;
+    min-height: 175px;
+    justify-content: center;
+}
+
+.bento-tile--obsidian-soft {
+    background: linear-gradient(155deg, #241F1B 0%, #141210 100%);
+    color: #fff;
+    border-radius: 34px 16px 34px 16px;
+}
+
 .bento-tile--dark {
     background: radial-gradient(circle at 85% 20%, #2E2822 0%, var(--teal-950) 70%);
     color: #fff;

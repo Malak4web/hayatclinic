@@ -50,16 +50,34 @@
         <!-- Bento 4: Botanical Olive Pain-Free Care Tile -->
         <div class="bento-tile bento-tile--olive">
             <div class="bento-icon-badge anim-breathe">❖</div>
-            <h4 style="font-size:1.2rem; color:#fff; font-weight:800; margin-bottom:0.35rem;">
-                {{ lang === 'ar' ? 'تجربة علاج بدون ألم' : 'Gentle Pain-Free Protocol' }}
-            </h4>
-            <p style="font-size:0.85rem; color:rgba(255,255,255,0.8);">
-                {{ lang === 'ar' ? 'تخدير موضعي حديث وأجواء هادئة تزيل أي رهبة من زيارة الأسنان.' : 'Modern gentle anesthesia in a calm, welcoming sanctuary.' }}
-            </p>
+            <div>
+                <h4 style="font-size:1.2rem; color:#fff; font-weight:800; margin-bottom:0.35rem;">
+                    {{ lang === 'ar' ? 'تجربة علاج بدون ألم' : 'Gentle Pain-Free Protocol' }}
+                </h4>
+                <p style="font-size:0.85rem; color:rgba(255,255,255,0.8);">
+                    {{ lang === 'ar' ? 'تخدير موضعي حديث وأجواء هادئة تزيل أي رهبة من زيارة الأسنان.' : 'Modern gentle anesthesia in a calm, welcoming sanctuary.' }}
+                </p>
+            </div>
         </div>
 
-        <!-- Bento 5: Wide 3-Branch Live Presence & Global Proximity Tile -->
-        <div class="bento-tile bento-tile--wide bento-tile--travertine">
+        <!-- Bento 5: Swiss Warranty & AACD/ESDI Tile (Completes Row 2 Perfectly) -->
+        <div class="bento-tile bento-tile--obsidian-soft">
+            <div class="bento-icon-badge anim-float-sm">🛡️</div>
+            <div>
+                <span style="font-size:0.72rem; font-weight:800; color:var(--gold-400); letter-spacing:0.06em; display:block; margin-bottom:0.3rem;">
+                    AACD &amp; ESDI CERTIFIED
+                </span>
+                <h4 style="font-size:1.18rem; color:#fff; font-weight:800; margin-bottom:0.35rem;">
+                    {{ lang === 'ar' ? 'جواز الضمان السويسري' : 'Swiss Warranty Passport' }}
+                </h4>
+                <p style="font-size:0.84rem; color:rgba(251,249,244,0.78);">
+                    {{ lang === 'ar' ? 'شهادة أصالة بسيريال عالمي معتمد لكل عدسة E-Max أو زرعة تيتانيوم.' : 'Internationally verifiable serial certificate with every ceramic & implant.' }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Bento 6: Full-Width 3-Branch Live Presence & Global Proximity Tile (Zero Empty Space) -->
+        <div class="bento-tile bento-tile--full bento-tile--travertine">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
                 <div>
                     <span class="eyebrow" style="margin-bottom:0.55rem;">
