@@ -147,7 +147,6 @@ jobs:
             exit 1
           fi
 
-          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
 
       - name: Prepare deployment environment payload
         env:

@@ -296,7 +296,7 @@ if [ "$IS_FIRST_DEPLOY" = "true" ]; then
         "DB_USERNAME=" . $escape(getenv("CFG_DB_USERNAME") ?: ""),
         "DB_PASSWORD=" . $escape(getenv("CFG_DB_PASSWORD") ?: ""),
         "",
-        "SESSION_DRIVER=database",
+        "SESSION_DRIVER=file",
         "SESSION_LIFETIME=120",
         "SESSION_ENCRYPT=false",
         "SESSION_PATH=/",
@@ -304,8 +304,8 @@ if [ "$IS_FIRST_DEPLOY" = "true" ]; then
         "",
         "BROADCAST_CONNECTION=log",
         "FILESYSTEM_DISK=local",
-        "QUEUE_CONNECTION=database",
-        "CACHE_STORE=database",
+        "QUEUE_CONNECTION=sync",
+        "CACHE_STORE=file",
         "",
         "MAIL_MAILER=" . (getenv("CFG_MAIL_MAILER") ?: "log"),
         "MAIL_HOST=" . (getenv("CFG_MAIL_HOST") ?: "127.0.0.1"),
@@ -332,7 +332,7 @@ echo "==> Running package discovery..."
 
 if [ ! -L "${DEPLOY_PATH}/public/storage" ]; then
   echo "==> Creating public/storage symlink..."
-  "$PHP_BIN" artisan storage:link || true
+  "$PHP_BIN" artisan storage:link || ln -sfn ../storage/app/public "${DEPLOY_PATH}/public/storage"
 fi
 
 echo "==> Running database migrations..."
