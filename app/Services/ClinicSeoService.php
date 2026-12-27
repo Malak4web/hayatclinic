@@ -130,7 +130,7 @@ class ClinicSeoService
             'clinicData' => $data,
             'googleVerification' => env('GOOGLE_SITE_VERIFICATION', 'l3CKqbu5pnavopktY_tAgfhjAzeTm78uIvlHbC0MGrs'),
             'ga4Id' => env('GA4_MEASUREMENT_ID', 'G-KPRL12ET68'),
-            'clarityId' => env('CLARITY_PROJECT_ID', ''),
+            'clarityId' => env('CLARITY_PROJECT_ID', 'zzoui5be5t'),
         ];
     }
 
