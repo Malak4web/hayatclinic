@@ -16,7 +16,10 @@ class ClinicSeoService
     {
         $hostUrl = $request->getSchemeAndHttpHost();
         if (!empty($hostUrl) && !str_contains($hostUrl, 'localhost') && !str_contains($hostUrl, '127.0.0.1')) {
-            return rtrim($hostUrl, '/');
+            // Enforce canonical HTTPS non-www host
+            $normalized = preg_replace('#^http://#i', 'https://', $hostUrl);
+            $normalized = preg_replace('#^https://www\.#i', 'https://', (string) $normalized);
+            return rtrim((string) $normalized, '/');
         }
 
         return rtrim((string) config('app.url', $hostUrl ?: 'https://hayaclinic.com'), '/');
@@ -272,6 +275,42 @@ class ClinicSeoService
                 'intro' => $lang === 'ar' ? $r['desc_ar'] : $r['desc_en'],
                 'breadcrumbName' => $lang === 'ar' ? $r['crumb_ar'] : $r['crumb_en'],
             ];
+        }
+
+        // E-E-A-T Medical Guides Hub & Articles (/guides, /guides/{slug})
+        if ($logicalPath === '/guides') {
+            return [
+                'title' => $lang === 'ar'
+                    ? 'الدليل الطبي الموثّق لطب الأسنان | ابتسامة هوليوود، فينيرز E-Max، زراعة 3D — عيادات الحياة'
+                    : 'Clinical Dental Guides & Comparisons (AACD & ESDI) | Al-Hayat Dental Clinics Egypt',
+                'description' => $lang === 'ar'
+                    ? 'أدلة طبية موثّقة بمراجعة استشاريي عيادات الحياة (AACD و ESDI) حول الفرق بين فينيرز E-Max والزيركون، خطوات ابتسامة هوليوود الرقمية، زراعة الأسنان الموجهة CBCT، والسياحة العلاجية في مصر.'
+                    : 'Evidence-based dental guides reviewed by Al-Hayat AACD & ESDI specialists covering E-Max vs Zirconia, Digital Hollywood Smile timelines, 3D CBCT implants, and Cairo dental tourism.',
+                'keywords' => $lang === 'ar'
+                    ? 'الفرق بين الفينيرز والزيركون, دليل ابتسامة هوليوود في مصر, زراعة الأسنان الموجهة CBCT, السياحة العلاجية لطب الأسنان في مصر, عيادات الحياة'
+                    : 'E-Max vs Zirconia Egypt, Digital Hollywood Smile guide Cairo, 3D CBCT dental implants Egypt, Cairo dental tourism guide',
+                'ogImage' => $baseUrl . '/images/brand/suite-atelier.jpg',
+                'h1' => $lang === 'ar' ? 'مركز المعرفة الطبية — عيادات الحياة لطب الأسنان' : 'Clinical Dental Knowledge Hub — Al-Hayat Dental Clinics',
+                'intro' => $lang === 'ar' ? 'مقالات وأدلة طبية دقيقة بإشراف استشاريي AACD و ESDI.' : 'Evidence-based clinical guides reviewed by AACD & ESDI specialists.',
+                'breadcrumbName' => $lang === 'ar' ? 'الدليل الطبي' : 'Medical Guides',
+            ];
+        }
+
+        if (preg_match('#^/guides/([a-z0-9-]+)$#i', $logicalPath, $m)) {
+            $guide = collect($this->medicalGuidesMeta())->firstWhere('slug', $m[1]);
+            if ($guide) {
+                return [
+                    'title' => $lang === 'ar' ? $guide['title_ar'] . ' | عيادات الحياة' : $guide['title_en'] . ' | Al-Hayat Dental Clinics',
+                    'description' => $lang === 'ar' ? $guide['desc_ar'] : $guide['desc_en'],
+                    'keywords' => $lang === 'ar' ? $guide['kw_ar'] : $guide['kw_en'],
+                    'ogImage' => $baseUrl . '/images/brand/suite-atelier.jpg',
+                    'ogType' => 'article',
+                    'h1' => $lang === 'ar' ? $guide['title_ar'] : $guide['title_en'],
+                    'intro' => $lang === 'ar' ? $guide['desc_ar'] : $guide['desc_en'],
+                    'breadcrumbName' => $lang === 'ar' ? $guide['title_ar'] : $guide['title_en'],
+                    'articleMeta' => $guide,
+                ];
+            }
         }
 
         // Dental Tourism alias landing route
@@ -622,6 +661,30 @@ class ClinicSeoService
             $serviceNodes
         );
 
+        if (!empty($meta['articleMeta'])) {
+            $g = $meta['articleMeta'];
+            $graph[] = [
+                '@type' => ['MedicalWebPage', 'Article'],
+                '@id' => $canonical . '#article',
+                'headline' => $lang === 'ar' ? $g['title_ar'] : $g['title_en'],
+                'description' => $lang === 'ar' ? $g['desc_ar'] : $g['desc_en'],
+                'inLanguage' => $lang === 'ar' ? 'ar-EG' : 'en',
+                'datePublished' => '2026-12-27',
+                'dateModified' => '2026-12-27',
+                'mainEntityOfPage' => ['@id' => $canonical . '#webpage'],
+                'image' => $baseUrl . '/images/brand/suite-atelier.jpg',
+                'author' => [
+                    '@type' => 'Person',
+                    'name' => $lang === 'ar' ? $g['author_ar'] : $g['author_en'],
+                ],
+                'reviewedBy' => [
+                    '@type' => 'Person',
+                    'name' => $lang === 'ar' ? $g['author_ar'] : $g['author_en'],
+                ],
+                'publisher' => ['@id' => $orgId],
+            ];
+        }
+
         return [
             '@context' => 'https://schema.org',
             '@graph' => $graph,
@@ -707,7 +770,26 @@ class ClinicSeoService
                 'changefreq' => 'monthly',
                 'images' => [],
             ],
+            [
+                'ar' => $baseUrl . '/guides',
+                'en' => $baseUrl . '/en/guides',
+                'priority' => '0.9',
+                'changefreq' => 'weekly',
+                'images' => [
+                    ['loc' => $baseUrl . '/images/brand/suite-atelier.jpg', 'title' => 'Al-Hayat Dental Clinics Medical Guides'],
+                ],
+            ],
         ];
+
+        foreach ($this->medicalGuidesMeta() as $guide) {
+            $entries[] = [
+                'ar' => $baseUrl . '/guides/' . $guide['slug'],
+                'en' => $baseUrl . '/en/guides/' . $guide['slug'],
+                'priority' => '0.88',
+                'changefreq' => 'monthly',
+                'images' => [],
+            ];
+        }
 
         foreach ($data['services'] as $svc) {
             $slug = $svc->slug ?? $svc['slug'];
@@ -893,6 +975,11 @@ class ClinicSeoService
         $lines[] = '- [Dental Tourism in Egypt](' . $baseUrl . '/en/dental-tourism)';
         $lines[] = '- [Frequently Asked Questions (Arabic)](' . $baseUrl . '/faq)';
         $lines[] = '- [Frequently Asked Questions (English)](' . $baseUrl . '/en/faq)';
+        $lines[] = '- [Clinical Dental Guides Hub (Arabic)](' . $baseUrl . '/guides)';
+        $lines[] = '- [Clinical Dental Guides Hub (English)](' . $baseUrl . '/en/guides)';
+        foreach ($this->medicalGuidesMeta() as $g) {
+            $lines[] = '- [' . $g['title_en'] . '](' . $baseUrl . '/en/guides/' . $g['slug'] . ')';
+        }
         $lines[] = '- [Full LLM Reference](' . $baseUrl . '/llms-full.txt)';
         $lines[] = '- [XML Sitemap](' . $baseUrl . '/sitemap.xml)';
 
@@ -988,6 +1075,56 @@ class ClinicSeoService
             [
                 'q' => 'How can I book an appointment at Al-Hayat Dental Clinics?',
                 'a' => 'You can book instantly online by selecting your preferred branch, treatment, specialist, and live time slot, or contact us directly via WhatsApp or phone for Sheikh Zayed (+201275369963), 6th of October (+201003388715), or Mohandessin (+201112250005).',
+            ],
+        ];
+    }
+
+    private function medicalGuidesMeta(): array
+    {
+        return [
+            [
+                'slug' => 'emax-veneers-vs-zirconia-crowns',
+                'title_ar' => 'الفرق بين فينيرز E-Max السويسري وتيجان الزيركون: أيهما الأنسب لحالتك؟',
+                'title_en' => 'Swiss E-Max Veneers vs. Zirconia Crowns: Which Is Right for Your Smile?',
+                'desc_ar' => 'مقارنة طبية دقيقة بين عدسات E-Max السويسرية وتيجان الزيركون من حيث السُمك، الحفاظ على مينا الأسنان، الشفافية، والعمر الافتراضي في عيادات الحياة.',
+                'desc_en' => 'A clinical comparison of Swiss E-Max porcelain veneers and multi-layered Zirconia crowns across thickness, enamel preservation, translucency, and longevity.',
+                'kw_ar' => 'الفرق بين الفينيرز والزيركون, عدسات E-Max السويسرية, تيجان الزيركون, تجميل الأسنان مصر',
+                'kw_en' => 'E-Max veneers vs Zirconia crowns, Swiss E-Max Egypt, cosmetic dentistry Cairo',
+                'author_ar' => 'د. وسام الدين محمد',
+                'author_en' => 'Dr. Wessam El-Din Mohamed',
+            ],
+            [
+                'slug' => 'digital-hollywood-smile-guide-egypt',
+                'title_ar' => 'دليل ابتسامة هوليوود الرقمية في مصر 2026: الخطوات، المدة، واختيار الدرجة الطبيعية',
+                'title_en' => 'Digital Hollywood Smile in Egypt (2026 Guide): Steps, Timeline & Natural Shade Selection',
+                'desc_ar' => 'كل ما تحتاج معرفته عن تصميم الابتسامة الرقمي 3D وبروفة Mock-up في الشيخ زايد و6 أكتوبر والمهندسين خلال 5 إلى 7 أيام.',
+                'desc_en' => 'Complete guide to 3D Digital Smile Design and live Mock-up trial in Cairo completed in 5 to 7 days with Swiss E-Max veneers.',
+                'kw_ar' => 'ابتسامة هوليوود في مصر, تصميم الابتسامة الرقمي 3D, بروفة Mock-up, أفضل عيادة ابتسامة هوليوود',
+                'kw_en' => 'Digital Hollywood Smile Egypt, 3D Smile Design Cairo, Hollywood Smile timeline',
+                'author_ar' => 'د. وسام الدين محمد',
+                'author_en' => 'Dr. Wessam El-Din Mohamed',
+            ],
+            [
+                'slug' => '3d-guided-dental-implants-egypt',
+                'title_ar' => 'زراعة الأسنان الموجهة بالكمبيوتر 3D CBCT بدون ألم: البروتوكول ونسب النجاح',
+                'title_en' => 'Painless 3D CBCT-Guided Dental Implants in Cairo: Protocol, Recovery & Success Rates',
+                'desc_ar' => 'الفرق بين زراعة الأسنان التقليدية والزراعة الموجهة ثلاثية الأبعاد CBCT بقيادة استشاريي ESDI في مصر خلال 30 إلى 45 دقيقة.',
+                'desc_en' => 'Why 3D CBCT computer-guided implantology led by ESDI specialists delivers faster healing, pinpoint accuracy, and over 98% success.',
+                'kw_ar' => 'زراعة الأسنان الموجهة بالكمبيوتر, زراعة أسنان بدون ألم مصر, أشعة CBCT, دكتور غسان محمد عوض',
+                'kw_en' => '3D CBCT dental implants Cairo, painless dental implants Egypt, ESDI implantologist',
+                'author_ar' => 'د. غسان محمد عوض',
+                'author_en' => 'Dr. Ghassan Mohamed Awad',
+            ],
+            [
+                'slug' => 'dental-tourism-cairo-egypt-guide',
+                'title_ar' => 'دليل السياحة العلاجية لطب الأسنان في القاهرة 2026 لضيوف السعودية والخليج وأوروبا',
+                'title_en' => 'Luxury Dental Tourism in Cairo, Egypt (2026): 5-Day VIP Protocol for Gulf & European Guests',
+                'desc_ar' => 'كيف تنجز ابتسامة هوليوود أو زراعة الأسنان في القاهرة خلال 5–7 أيام بنفس الخامات السويسرية وبوفر يصل إلى 70%.',
+                'desc_en' => 'How international guests from Saudi Arabia, UAE, Kuwait, UK, and Europe complete Swiss-grade veneers or implants in Cairo in 5–7 days.',
+                'kw_ar' => 'السياحة العلاجية لطب الأسنان في مصر, تجميل الأسنان في القاهرة للسعوديين, عيادة أسنان للخليجيين مصر',
+                'kw_en' => 'dental tourism Cairo Egypt, luxury dentist Egypt for Saudi UAE UK patients',
+                'author_ar' => 'فريق استشاريي عيادات الحياة',
+                'author_en' => 'Al-Hayat Clinical Board',
             ],
         ];
     }

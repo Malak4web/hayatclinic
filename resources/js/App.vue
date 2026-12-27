@@ -577,6 +577,28 @@
             </section>
         </main>
 
+        <!-- DEDICATED SERVICE / BRANCH LANDING PAGES (/services/:slug, /branches/:slug) -->
+        <LandingDetailView
+            v-else-if="activeServiceSlug || activeBranchSlug"
+            :lang="lang"
+            :t="t"
+            :service="matchedService"
+            :branch="matchedBranch"
+            :services="data.services"
+            @navigate="navigate"
+            @book="jumpToBooking"
+        />
+
+        <!-- E-E-A-T MEDICAL GUIDES HUB & ARTICLES (/guides, /guides/:slug) -->
+        <MedicalGuidesView
+            v-else-if="currentPath === '/guides' || activeGuideSlug"
+            :lang="lang"
+            :t="t"
+            :slug="activeGuideSlug"
+            @navigate="navigate"
+            @book="jumpToBooking()"
+        />
+
         <!-- Footer -->
         <footer class="site-footer">
             <div class="container">
@@ -596,6 +618,7 @@
                             <li><a href="/services" @click.prevent="navigate('/services')">{{ t.nav.services }}</a></li>
                             <li><a href="/cases" @click.prevent="navigate('/cases')">{{ t.nav.cases }}</a></li>
                             <li><a href="/tourism" @click.prevent="navigate('/tourism')">{{ lang === 'ar' ? 'السياحة العلاجية' : 'Global Dental Tourism' }}</a></li>
+                            <li><a href="/guides" @click.prevent="navigate('/guides')">{{ lang === 'ar' ? 'الدليل الطبي الموثّق' : 'Medical Guides' }}</a></li>
                             <li><a href="/booking" @click.prevent="navigate('/booking')">{{ t.nav.book }}</a></li>
                         </ul>
                     </div>
@@ -649,18 +672,22 @@ import BeforeAfterSlider from './components/BeforeAfterSlider.vue';
 import BentoExperienceGrid from './components/BentoExperienceGrid.vue';
 import CostInstallmentCalculator from './components/CostInstallmentCalculator.vue';
 import GlobalTourismHub from './components/GlobalTourismHub.vue';
+import LandingDetailView from './components/LandingDetailView.vue';
+import MedicalGuidesView from './components/MedicalGuidesView.vue';
 import MobileAppShell from './components/MobileAppShell.vue';
 import ReviewsMarquee from './components/ReviewsMarquee.vue';
 import ServiceDetailModal from './components/ServiceDetailModal.vue';
 import SmartBookingSection from './components/SmartBookingSection.vue';
 import SmileAdvisorQuiz from './components/SmileAdvisorQuiz.vue';
 
-const VALID_PATHS = ['/', '/services', '/doctors', '/cases', '/tourism', '/booking', '/branches', '/admin'];
+const VALID_PATHS = ['/', '/services', '/doctors', '/cases', '/tourism', '/booking', '/branches', '/guides', '/faq', '/admin'];
 
 function normalizePath(raw) {
     let p = (raw || '/').replace(/\/+$/, '') || '/';
-    if (p.startsWith('/en')) p = p.slice(3) || '/';
-    if (p.startsWith('/ar')) p = p.slice(3) || '/';
+    if (p === '/en' || p.startsWith('/en/')) p = p.slice(3) || '/';
+    if (p === '/ar' || p.startsWith('/ar/')) p = p.slice(3) || '/';
+    if (p === '/dental-tourism') return '/tourism';
+    if (/^\/(services|branches|guides)\/[a-z0-9-]+$/i.test(p)) return p;
     return VALID_PATHS.includes(p) ? p : '/';
 }
 
@@ -757,6 +784,21 @@ const FAQ_DATA = {
         },
     ],
 };
+
+const activeServiceSlug = computed(() => {
+    const m = currentPath.value.match(/^\/services\/([a-z0-9-]+)$/i);
+    return m ? m[1] : '';
+});
+const activeBranchSlug = computed(() => {
+    const m = currentPath.value.match(/^\/branches\/([a-z0-9-]+)$/i);
+    return m ? m[1] : '';
+});
+const activeGuideSlug = computed(() => {
+    const m = currentPath.value.match(/^\/guides\/([a-z0-9-]+)$/i);
+    return m ? m[1] : '';
+});
+const matchedService = computed(() => (activeServiceSlug.value ? data.services.find((s) => s.slug === activeServiceSlug.value) || null : null));
+const matchedBranch = computed(() => (activeBranchSlug.value ? data.branches.find((b) => b.slug === activeBranchSlug.value) || null : null));
 
 const faqItems = computed(() => FAQ_DATA[lang.value] || FAQ_DATA.ar);
 

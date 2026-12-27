@@ -23,7 +23,7 @@
         <main v-if="activeTab === 'home'" class="m-screen">
             <!-- Flagship App Hero Card -->
             <div class="m-hero-card">
-                <img src="/images/brand/reception-atelier.jpg" alt="HAYAT Dental Maison" />
+                <img src="/images/brand/reception-atelier.jpg" :alt="lang === 'ar' ? 'عيادات الحياة لطب الأسنان في الشيخ زايد و6 أكتوبر والمهندسين' : 'Al-Hayat Dental Clinics reception in Cairo'" fetchpriority="high" decoding="async" />
                 <div class="m-hero-overlay">
                     <span class="m-hero-badge">✦ {{ lang === 'ar' ? 'AACD & ESDI • ٣ فروع متميزة' : 'AACD & ESDI • 3 Premier Suites' }}</span>
                     <h1 class="m-hero-title editorial-title">
@@ -104,7 +104,7 @@
                 </div>
                 <div class="m-rail">
                     <article v-for="doc in data.doctors" :key="doc.id" class="m-doctor-slide">
-                        <img :src="doc.avatar_url || '/images/brand/suite-atelier.jpg'" :alt="lang === 'ar' ? doc.name_ar : doc.name_en" />
+                        <img :src="doc.avatar_url || '/images/brand/suite-atelier.jpg'" :alt="lang === 'ar' ? `${doc.name_ar} — عيادات الحياة لطب الأسنان` : `${doc.name_en} — Al-Hayat Dental Clinics`" loading="lazy" decoding="async" />
                         <div style="padding:0.95rem;">
                             <span style="font-size:0.7rem; font-weight:700; color:var(--gold-600); display:block;">{{ doc.credentials }}</span>
                             <strong style="font-size:0.98rem; color:var(--teal-950); display:block;">{{ lang === 'ar' ? doc.name_ar : doc.name_en }}</strong>
@@ -128,7 +128,7 @@
                 <div class="m-rail">
                     <article v-for="svc in data.services" :key="svc.id" class="m-service-slide" @click="sheetService = svc">
                         <div class="m-service-slide-img">
-                            <img :src="svc.image_url || '/images/brand/suite-atelier.jpg'" :alt="lang === 'ar' ? svc.name_ar : svc.name_en" />
+                            <img :src="svc.image_url || '/images/brand/suite-atelier.jpg'" :alt="lang === 'ar' ? `${svc.name_ar} — عيادات الحياة` : `${svc.name_en} — Al-Hayat Dental Clinics`" loading="lazy" decoding="async" />
                             <span class="service-pill">{{ lang === 'ar' ? svc.visits_ar : svc.visits_en }}</span>
                         </div>
                         <div style="padding:1rem; display:flex; flex-direction:column; flex:1;">
@@ -169,12 +169,36 @@
 
             <!-- Real Clinic Suite Showcase Card -->
             <div style="border-radius:22px; overflow:hidden; position:relative; min-height:210px; display:flex; align-items:flex-end; border:1px solid var(--border-gold);">
-                <img src="/images/brand/suite-atelier.jpg" alt="HAYAT Suite" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" />
+                <img src="/images/brand/suite-atelier.jpg" :alt="lang === 'ar' ? 'جناح علاج معقم في عيادات الحياة لطب الأسنان' : 'Al-Hayat European Class-B Sterilized Dental Suite'" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" />
                 <div style="position:relative; z-index:2; width:100%; padding:2.2rem 1.15rem 1.15rem; background:linear-gradient(180deg, transparent, rgba(20,18,16,0.9)); color:#fff;">
                     <strong style="display:block; font-size:1.05rem;">{{ lang === 'ar' ? 'أجنحة علاج معقمة بمعايير أوروبية' : 'European Class-B Sterilized Suites' }}</strong>
                     <span style="font-size:0.78rem; color:rgba(255,255,255,0.8);">{{ lang === 'ar' ? 'هدوء معماري وتجربة بدون ألم في فروعنا الثلاثة.' : 'Calm architecture & pain-free precision.' }}</span>
                 </div>
             </div>
+
+            <!-- Mobile-First AEO FAQ Section (Matches FAQPage JSON-LD for Google Mobile-First Indexing) -->
+            <section aria-labelledby="m-faq-heading" style="margin-top:0.5rem;">
+                <div class="m-sec-head">
+                    <h2 id="m-faq-heading" class="m-sec-title">✦ {{ lang === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions' }}</h2>
+                    <a :href="lang === 'en' ? '/en/guides' : '/guides'" class="m-sec-link">{{ lang === 'ar' ? 'الدليل الطبي ←' : 'Guides →' }}</a>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                    <details
+                        v-for="(item, idx) in mobileFaqs"
+                        :key="idx"
+                        class="card"
+                        style="padding:0.95rem 1.1rem;"
+                        :open="idx === 0"
+                    >
+                        <summary style="font-weight:800; font-size:0.9rem; color:var(--teal-950); cursor:pointer; list-style:none;">
+                            {{ item.q }}
+                        </summary>
+                        <p style="margin-top:0.55rem; font-size:0.82rem; line-height:1.7; color:var(--ink-600);">
+                            {{ item.a }}
+                        </p>
+                    </details>
+                </div>
+            </section>
         </main>
 
         <!-- SCREEN 2: BEFORE & AFTER CASES -->
@@ -319,28 +343,28 @@
             </div>
         </div>
 
-        <!-- Frosted Obsidian Floating Bottom Tab Bar -->
+        <!-- Frosted Obsidian Floating Bottom Tab Bar (Real Crawl-Friendly <a href> Links for Mobile-First SEO) -->
         <nav class="m-tabbar" aria-label="Mobile App Navigation">
-            <button type="button" class="m-tab" :class="{ 'is-active': activeTab === 'home' }" @click="activeTab = 'home'">
+            <a :href="hrefPrefix + '/'" class="m-tab" :class="{ 'is-active': activeTab === 'home' }" @click.prevent="switchTab('home', '/')">
                 <span class="m-tab-icon">⌂</span>
                 <span>{{ lang === 'ar' ? 'الرئيسية' : 'Home' }}</span>
-            </button>
-            <button type="button" class="m-tab" :class="{ 'is-active': activeTab === 'cases' }" @click="activeTab = 'cases'">
+            </a>
+            <a :href="hrefPrefix + '/cases'" class="m-tab" :class="{ 'is-active': activeTab === 'cases' }" @click.prevent="switchTab('cases', '/cases')">
                 <span class="m-tab-icon">✦</span>
                 <span>{{ lang === 'ar' ? 'قبل وبعد' : 'Cases' }}</span>
-            </button>
-            <button type="button" class="m-tab m-tab--center" :class="{ 'is-active': activeTab === 'book' }" @click="openBookSub('book')">
+            </a>
+            <a :href="hrefPrefix + '/booking'" class="m-tab m-tab--center" :class="{ 'is-active': activeTab === 'book' }" @click.prevent="openBookSub('book')">
                 <span class="m-tab-fab anim-breathe">✦</span>
                 <span style="margin-top:0.2rem; color:var(--gold-400);">{{ lang === 'ar' ? 'احجز' : 'Book' }}</span>
-            </button>
-            <button type="button" class="m-tab" :class="{ 'is-active': activeTab === 'tourism' }" @click="activeTab = 'tourism'">
+            </a>
+            <a :href="hrefPrefix + '/tourism'" class="m-tab" :class="{ 'is-active': activeTab === 'tourism' }" @click.prevent="switchTab('tourism', '/tourism')">
                 <span class="m-tab-icon">✈️</span>
                 <span>{{ lang === 'ar' ? 'السياحة' : 'VIP' }}</span>
-            </button>
-            <button type="button" class="m-tab" :class="{ 'is-active': activeTab === 'branches' }" @click="activeTab = 'branches'">
+            </a>
+            <a :href="hrefPrefix + '/branches'" class="m-tab" :class="{ 'is-active': activeTab === 'branches' }" @click.prevent="switchTab('branches', '/branches')">
                 <span class="m-tab-icon">📍</span>
                 <span>{{ lang === 'ar' ? 'الفروع' : 'Branches' }}</span>
-            </button>
+            </a>
         </nav>
     </div>
 </template>
@@ -362,11 +386,46 @@ const props = defineProps({
 
 defineEmits(['toggle-lang']);
 
-const activeTab = ref('home');
+function initialMobileTab() {
+    const p = (window.location.pathname || '/').replace(/^\/(en|ar)(?=\/|$)/, '') || '/';
+    if (p.startsWith('/cases')) return 'cases';
+    if (p.startsWith('/booking')) return 'book';
+    if (p.startsWith('/tourism') || p.startsWith('/dental-tourism')) return 'tourism';
+    if (p.startsWith('/branches')) return 'branches';
+    return 'home';
+}
+
+const activeTab = ref(initialMobileTab());
 const bookSub = ref('book');
 const caseFilter = ref('all');
 const sheetService = ref(null);
 const preselect = ref({});
+const hrefPrefix = computed(() => (props.lang === 'en' ? '/en' : ''));
+
+const MOBILE_FAQS = {
+    ar: [
+        { q: 'ما هي فروع عيادات الحياة ومواعيد العمل؟', a: 'الشيخ زايد (تريفيوم مول — 01275369963)، 6 أكتوبر (سيلا مول — 01003388715)، المهندسين (٢٩ شارع شهاب — 01112250005). من السبت للخميس حتى ١٠ مساءً.' },
+        { q: 'كم تستغرق ابتسامة هوليوود الرقمية؟', a: 'من ٥ إلى ٧ أيام فقط (٢–٣ زيارات) تشمل المسح ثلاثي الأبعاد وبروفة Mock-up وتثبيت عدسات E-Max السويسرية.' },
+        { q: 'هل زراعة الأسنان الموجهة 3D CBCT مؤلمة؟', a: 'لا، تتم تحت تخدير موضعي حديث بدون شق جراحي كبير خلال ٣٠–٤٥ دقيقة للزرعة بأقل فترة تعافي.' },
+        { q: 'هل تتوفر سياحة علاجية لضيوف الخليج وأوروبا؟', a: 'نعم، خطة VIP متكاملة في القاهرة خلال ٥ إلى ٧ أيام مع تقييم مسبق قبل السفر وأولوية مواعيد.' },
+    ],
+    en: [
+        { q: 'Where are Al-Hayat Dental Clinics located?', a: 'Sheikh Zayed (Trivium Mall), 6th of October (Sila Mall), and Mohandessin (29 Shehab St). Open Sat–Thu until 10:00 PM.' },
+        { q: 'How long does a Digital Hollywood Smile take?', a: '5 to 7 days across 2–3 visits, including 3D scan, live Mock-up trial, and Swiss E-Max veneers.' },
+        { q: 'Are 3D CBCT-guided dental implants painful?', a: 'No — performed comfortably under local anesthesia in 30–45 minutes with minimal recovery.' },
+        { q: 'Do you offer Dental Tourism in Cairo?', a: 'Yes, streamlined 5–7 day VIP itineraries for guests from Saudi Arabia, UAE, Kuwait, UK, and Europe.' },
+    ],
+};
+const mobileFaqs = computed(() => MOBILE_FAQS[props.lang] || MOBILE_FAQS.ar);
+
+function switchTab(tab, path) {
+    activeTab.value = tab;
+    const target = hrefPrefix.value + (path === '/' && hrefPrefix.value ? '' : path);
+    if (window.location.pathname !== target) {
+        window.history.pushState({}, '', target || '/');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 const activeBranchLabel = computed(() => {
     const first = props.data.branches?.[0];
