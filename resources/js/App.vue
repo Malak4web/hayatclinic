@@ -612,7 +612,7 @@ function openAdmin() {
 
 function closeAdmin() {
     isAdminRoute.value = false;
-    window.history.pushState({}, '', lang.value === 'en' ? '/en' : '/ar');
+    window.history.pushState({}, '', '/');
 }
 
 function jumpToBooking(preselect = {}) {

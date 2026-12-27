@@ -126,9 +126,9 @@ mkdir -p \
 
 chmod -R 775 storage bootstrap/cache 2>/dev/null || true
 
-# For Hostinger public_html/ hosting: route requests to public/ and protect sensitive files
-if [ "${HOSTINGER_PUBLIC_HTML_REDIRECT:-true}" = "true" ] && [ ! -f "${DEPLOY_PATH}/.htaccess" ]; then
-  echo "==> Creating root .htaccess to forward requests to public/..."
+# For Hostinger public_html/ hosting: always ensure clean root .htaccess (no /public or /ar in URL)
+if [ "${HOSTINGER_PUBLIC_HTML_REDIRECT:-true}" = "true" ]; then
+  echo "==> Writing clean root .htaccess to serve domain directly without /public or /ar..."
   cat > "${DEPLOY_PATH}/.htaccess" <<'EOF'
 <IfModule mod_rewrite.c>
     RewriteEngine On
@@ -136,7 +136,17 @@ if [ "${HOSTINGER_PUBLIC_HTML_REDIRECT:-true}" = "true" ] && [ ! -f "${DEPLOY_PA
     # Block access to sensitive files
     RewriteRule ^(\.env|\.git|composer\.(json|lock)|package(-lock)?\.json|artisan) - [F,L,NC]
 
-    # Forward all requests to public/
+    # Redirect any external /public or /ar URL cleanly to the root domain
+    RewriteCond %{THE_REQUEST} \s/+public(?:/(.*?))?[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+
+    RewriteCond %{THE_REQUEST} \s/+ar/?[\s?] [NC]
+    RewriteRule ^ / [R=301,L]
+
+    # Internally serve root directly from public/index.php
+    RewriteRule ^$ public/index.php [L]
+
+    # Internally forward all other requests to public/
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
