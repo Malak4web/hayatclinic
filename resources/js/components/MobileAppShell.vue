@@ -36,8 +36,8 @@
                         <button type="button" class="btn btn--gold btn--sm" @click="goBook()">
                             {{ lang === 'ar' ? 'احجز الآن' : 'Book Visit' }}
                         </button>
-                        <button type="button" class="btn btn--ghost-light btn--sm" @click="activeTab = 'xray'">
-                            {{ lang === 'ar' ? 'كشف أشعة مجاني' : 'Free X-Ray' }}
+                        <button type="button" class="btn btn--ghost-light btn--sm" @click="openBookSub('calc')">
+                            {{ lang === 'ar' ? 'خطتك العلاجية' : 'Plan Builder' }}
                         </button>
                     </div>
                 </div>
@@ -69,7 +69,7 @@
                         <span class="m-quick-icon anim-float-sm">✦</span>
                         <span>{{ lang === 'ar' ? 'خطتك العلاجية' : 'Plan Builder' }}</span>
                     </button>
-                    <button type="button" class="m-quick-chip" @click="openXraySub('tourism')">
+                    <button type="button" class="m-quick-chip" @click="activeTab = 'tourism'">
                         <span class="m-quick-icon anim-float">✈️</span>
                         <span>{{ lang === 'ar' ? 'سياحة علاجية' : 'Fly-In VIP' }}</span>
                     </button>
@@ -80,10 +80,6 @@
                     <button type="button" class="m-quick-chip" @click="openBookSub('quiz')">
                         <span class="m-quick-icon">🎯</span>
                         <span>{{ lang === 'ar' ? 'مستشار الابتسامة' : 'Smile Quiz' }}</span>
-                    </button>
-                    <button type="button" class="m-quick-chip" @click="openXraySub('xray')">
-                        <span class="m-quick-icon">🩻</span>
-                        <span>{{ lang === 'ar' ? 'كشف أونلاين' : 'Online X-Ray' }}</span>
                     </button>
                     <button type="button" class="m-quick-chip" @click="activeTab = 'branches'">
                         <span class="m-quick-icon">📍</span>
@@ -250,21 +246,9 @@
             />
         </main>
 
-        <!-- SCREEN 4: FREE ONLINE X-RAY + GLOBAL TOURISM -->
-        <main v-else-if="activeTab === 'xray'" class="m-screen">
-            <div class="m-segmented">
-                <button type="button" class="m-seg-btn" :class="{ 'is-active': xraySub === 'xray' }" @click="xraySub = 'xray'">
-                    🩻 {{ lang === 'ar' ? 'كشف أشعة مجاني' : 'Free X-Ray' }}
-                </button>
-                <button type="button" class="m-seg-btn" :class="{ 'is-active': xraySub === 'tourism' }" @click="xraySub = 'tourism'">
-                    ✈️ {{ lang === 'ar' ? 'السياحة العلاجية VIP' : 'Global VIP' }}
-                </button>
-            </div>
-
-            <div v-if="xraySub === 'xray'" style="background:var(--teal-950); border-radius:22px; padding:1rem; color:#fff;">
-                <XrayConsultationPortal :lang="lang" :t="t" :branches="data.branches" />
-            </div>
-            <div v-else style="background:var(--teal-950); border-radius:22px; padding:1rem; color:#fff;">
+        <!-- SCREEN 4: GLOBAL DENTAL TOURISM VIP -->
+        <main v-else-if="activeTab === 'tourism'" class="m-screen">
+            <div style="background:var(--teal-950); border-radius:22px; padding:1rem; color:#fff;">
                 <GlobalTourismHub :lang="lang" :branches="data.branches" />
             </div>
         </main>
@@ -346,9 +330,9 @@
                 <span class="m-tab-fab anim-breathe">✦</span>
                 <span style="margin-top:0.2rem; color:var(--gold-400);">{{ lang === 'ar' ? 'احجز' : 'Book' }}</span>
             </button>
-            <button type="button" class="m-tab" :class="{ 'is-active': activeTab === 'xray' }" @click="activeTab = 'xray'">
-                <span class="m-tab-icon">🩻</span>
-                <span>{{ lang === 'ar' ? 'الأشعة' : 'X-Ray' }}</span>
+            <button type="button" class="m-tab" :class="{ 'is-active': activeTab === 'tourism' }" @click="activeTab = 'tourism'">
+                <span class="m-tab-icon">✈️</span>
+                <span>{{ lang === 'ar' ? 'السياحة' : 'VIP' }}</span>
             </button>
             <button type="button" class="m-tab" :class="{ 'is-active': activeTab === 'branches' }" @click="activeTab = 'branches'">
                 <span class="m-tab-icon">📍</span>
@@ -365,7 +349,6 @@ import CostInstallmentCalculator from './CostInstallmentCalculator.vue';
 import GlobalTourismHub from './GlobalTourismHub.vue';
 import SmartBookingSection from './SmartBookingSection.vue';
 import SmileAdvisorQuiz from './SmileAdvisorQuiz.vue';
-import XrayConsultationPortal from './XrayConsultationPortal.vue';
 
 const props = defineProps({
     lang: { type: String, required: true },
@@ -377,7 +360,6 @@ defineEmits(['toggle-lang']);
 
 const activeTab = ref('home');
 const bookSub = ref('book');
-const xraySub = ref('xray');
 const caseFilter = ref('all');
 const sheetService = ref(null);
 const preselect = ref({});
@@ -405,12 +387,6 @@ function goBook(opts = {}) {
 function openBookSub(sub) {
     bookSub.value = sub;
     activeTab.value = 'book';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function openXraySub(sub) {
-    xraySub.value = sub;
-    activeTab.value = 'xray';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 

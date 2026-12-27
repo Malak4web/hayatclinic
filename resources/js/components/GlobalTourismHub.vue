@@ -78,7 +78,7 @@
                     {{ lang === 'ar' ? 'رحلتك لابتسامة عالمية في ٥ أيام فقط' : 'Your World-Class Smile Journey in Just 5 Days' }}
                 </h3>
                 <p style="font-size:0.9rem; color:var(--ink-500); margin-bottom:1.35rem;">
-                    {{ lang === 'ar' ? 'ننسّق لك كل تفاصيل الزيارة من الكشف الأونلاين المجاني قبل السفر حتى شهادة الضمان السويسرية الدولية.' : 'We orchestrate every detail from complimentary pre-flight X-ray review to your international Swiss ceramic warranty passport.' }}
+                    {{ lang === 'ar' ? 'ننسّق لك كل تفاصيل الزيارة من التقييم المبدئي قبل السفر حتى شهادة الضمان السويسرية الدولية.' : 'We orchestrate every detail from pre-flight clinical coordination to your international Swiss ceramic warranty passport.' }}
                 </p>
 
                 <div class="itinerary-list">
@@ -128,8 +128,8 @@ const comparisonRows = computed(() => [
 const itinerary = [
     {
         day: { ar: 'قبل السفر', en: 'Pre-Flight' },
-        title: { ar: 'كشف أونلاين مجاني وخطة علاج مفصلة', en: 'Free Online X-Ray Review & Detailed Plan' },
-        desc: { ar: 'مراجعة صور الأشعة وتحديد عدد الأيام والمواعيد قبل حجز تذكرة الطيران.', en: 'Full clinical review and schedule locked before you book flights.' },
+        title: { ar: 'تنسيق مبدئي وخطة علاج مفصلة', en: 'Pre-Flight Coordination & Detailed Plan' },
+        desc: { ar: 'تحديد عدد الأيام والمواعيد المناسبة مع فريقنا قبل حجز تذكرة الطيران.', en: 'Full clinical schedule coordinated before you book flights.' },
     },
     {
         day: { ar: 'اليوم ١', en: 'Day 1' },

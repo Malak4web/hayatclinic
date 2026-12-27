@@ -120,7 +120,6 @@ const questions = [
             { value: 'sheikh-zayed', label: { ar: 'الشيخ زايد — تريفيوم مول', en: 'Sheikh Zayed — Trivium Mall' }, desc: { ar: 'المحور المركزي • مواقف مريحة', en: 'Central Axis • Easy Parking' } },
             { value: '6th-of-october', label: { ar: '6 أكتوبر — سيلا مول', en: '6th of October — Sila Mall' }, desc: { ar: 'موقع مركزي وهادئ', en: 'Central & Accessible' } },
             { value: 'mohandessin', label: { ar: 'المهندسين — ٢٩ شارع شهاب', en: 'Mohandessin — 29 Shehab St' }, desc: { ar: 'قلب المهندسين', en: 'Heart of Mohandessin' } },
-            { value: 'online', label: { ar: 'أفضّل البدء بكشف أونلاين مجاني أولاً', en: 'Start with Free Online Screening First' }, desc: { ar: 'خطة مبدئية قبل الزيارة', en: 'Preliminary plan before visiting' } },
         ],
     },
 ];

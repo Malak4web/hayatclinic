@@ -31,7 +31,6 @@
                         <li><a href="#cases" class="nav-link">{{ t.nav.cases }}</a></li>
                         <li><a href="#calculator" class="nav-link">{{ lang === 'ar' ? 'خطتك العلاجية' : 'Plan Builder' }}</a></li>
                         <li><a href="#global-tourism" class="nav-link">{{ lang === 'ar' ? 'السياحة العلاجية' : 'Global Patients' }}</a></li>
-                        <li><a href="#xray-portal" class="nav-link">{{ t.nav.xray }}</a></li>
                         <li><a href="#doctors" class="nav-link">{{ t.nav.doctors }}</a></li>
                         <li><a href="#branches" class="nav-link">{{ t.nav.branches }}</a></li>
                     </ul>
@@ -55,7 +54,6 @@
             <a href="#cases" class="nav-link">{{ t.nav.cases }}</a>
             <a href="#calculator" class="nav-link">{{ lang === 'ar' ? 'حاسبة التكلفة' : 'Cost Estimator' }}</a>
             <a href="#global-tourism" class="nav-link">{{ lang === 'ar' ? 'السياحة العلاجية' : 'Global Patients' }}</a>
-            <a href="#xray-portal" class="nav-link">{{ t.nav.xray }}</a>
             <a href="#doctors" class="nav-link">{{ t.nav.doctors }}</a>
             <a href="#branches" class="nav-link">{{ t.nav.branches }}</a>
             <a href="#booking" class="btn btn--primary">{{ t.nav.book }}</a>
@@ -74,7 +72,7 @@
 
                     <div class="hero-ctas">
                         <a href="#booking" class="btn btn--primary">{{ t.hero.ctaBook }}</a>
-                        <a href="#xray-portal" class="btn btn--gold">{{ t.hero.ctaXray }}</a>
+                        <a href="#calculator" class="btn btn--gold">{{ lang === 'ar' ? 'صمّم خطتك العلاجية' : 'Build Your Plan' }}</a>
                         <a href="#global-tourism" class="btn btn--outline">
                             ✈️ {{ lang === 'ar' ? 'زائر من الخارج؟' : 'Flying In?' }}
                         </a>
@@ -302,18 +300,6 @@
             </div>
         </section>
 
-        <!-- Free Online X-Ray Screening Portal -->
-        <section id="xray-portal" class="section section--dark">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow eyebrow--dark">✦ {{ t.xray.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.xray.title }}</h2>
-                    <p class="section-subtitle">{{ t.xray.sub }}</p>
-                </div>
-                <XrayConsultationPortal :lang="lang" :t="t" :branches="data.branches" />
-            </div>
-        </section>
-
         <!-- Transparent Treatment Packages -->
         <section id="packages" class="section">
             <div class="container">
@@ -461,7 +447,7 @@
                             <li><a href="#calculator">{{ lang === 'ar' ? 'مُصمّم خطتك العلاجية' : 'Treatment Plan Builder' }}</a></li>
                             <li><a href="#global-tourism">{{ lang === 'ar' ? 'السياحة العلاجية العالمية' : 'Global Dental Tourism' }}</a></li>
                             <li><a href="#cases">{{ t.nav.cases }}</a></li>
-                            <li><a href="#xray-portal">{{ t.nav.xray }}</a></li>
+                            <li><a href="#booking">{{ t.nav.book }}</a></li>
                         </ul>
                     </div>
                     <div>
@@ -532,7 +518,6 @@ import MobileAppShell from './components/MobileAppShell.vue';
 import ServiceDetailModal from './components/ServiceDetailModal.vue';
 import SmartBookingSection from './components/SmartBookingSection.vue';
 import SmileAdvisorQuiz from './components/SmileAdvisorQuiz.vue';
-import XrayConsultationPortal from './components/XrayConsultationPortal.vue';
 
 const lang = ref(window.location.pathname.startsWith('/en') ? 'en' : 'ar');
 const currency = ref('EGP');
