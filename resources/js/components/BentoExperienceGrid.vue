@@ -28,7 +28,7 @@
                     {{ lang === 'ar' ? 'تقييم موثّق على Google' : 'Verified Google Rating' }}
                 </strong>
                 <span style="font-size:0.8rem; color:var(--ink-500);">
-                    {{ lang === 'ar' ? 'استناداً إلى ٥٦+ تقييم حقيقي' : 'Based on 56+ authentic reviews' }}
+                    {{ lang === 'ar' ? 'تقييمات حقيقية موثّقة من مرضانا' : 'Verified patient experiences' }}
                 </span>
             </div>
         </div>
