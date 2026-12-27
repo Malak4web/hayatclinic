@@ -213,7 +213,7 @@
                     </div>
                     <div style="text-align:center; margin-top:2rem;">
                         <button type="button" class="btn btn--outline" @click="navigate('/doctors')">
-                            {{ lang === 'ar' ? 'تعرّف أكثر على الفريق الطبي والهوية ←' : 'Explore Full Medical Team →' }}
+                            {{ lang === 'ar' ? 'تعرّف أكثر على الفريق الطبي ←' : 'Explore Full Medical Team →' }}
                         </button>
                     </div>
                 </div>
@@ -394,10 +394,14 @@
                 </div>
             </section>
 
-            <section class="section section--alt">
+            <section class="section section--alt" style="overflow:hidden;">
                 <div class="container">
-                    <BrandMaisonShowcase :lang="lang" />
+                    <div class="section-header section-header--center">
+                        <span class="eyebrow">★★★★★ {{ t.reviews.eyebrow }}</span>
+                        <h2 class="section-title editorial-title">{{ t.reviews.title }}</h2>
+                    </div>
                 </div>
+                <ReviewsMarquee :reviews="data.reviews" :lang="lang" />
             </section>
         </main>
 
@@ -611,7 +615,6 @@ import { translations } from './i18n';
 import AdminDashboard from './components/AdminDashboard.vue';
 import BeforeAfterSlider from './components/BeforeAfterSlider.vue';
 import BentoExperienceGrid from './components/BentoExperienceGrid.vue';
-import BrandMaisonShowcase from './components/BrandMaisonShowcase.vue';
 import CostInstallmentCalculator from './components/CostInstallmentCalculator.vue';
 import GlobalTourismHub from './components/GlobalTourismHub.vue';
 import MobileAppShell from './components/MobileAppShell.vue';
