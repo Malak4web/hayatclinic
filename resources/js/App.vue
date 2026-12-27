@@ -363,26 +363,16 @@
             </div>
         </section>
 
-        <!-- Google Reviews -->
-        <section class="section section--alt">
+        <!-- Google Reviews — Dual Opposing Luxury Marquee -->
+        <section class="section section--alt" style="overflow:hidden;">
             <div class="container">
                 <div class="section-header section-header--center">
                     <span class="eyebrow">★★★★★ {{ t.reviews.eyebrow }}</span>
                     <h2 class="section-title editorial-title">{{ t.reviews.title }}</h2>
                     <p class="section-subtitle">{{ t.reviews.sub }}</p>
                 </div>
-
-                <div class="grid-3">
-                    <article v-for="rev in data.reviews" :key="rev.id" class="card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
-                            <span style="color:var(--gold-500); letter-spacing:2px;">{{ '★'.repeat(rev.rating || 5) }}</span>
-                            <span style="font-size:0.76rem; font-weight:700; color:var(--ink-400);">{{ rev.source }} • {{ lang === 'ar' ? rev.branch_name_ar : rev.branch_name_en }}</span>
-                        </div>
-                        <p style="font-size:0.94rem; color:var(--ink-700); margin-bottom:1.1rem;">“{{ lang === 'ar' ? rev.comment_ar : rev.comment_en }}”</p>
-                        <strong style="font-size:0.9rem; color:var(--teal-900);">{{ rev.patient_name }}</strong>
-                    </article>
-                </div>
             </div>
+            <ReviewsMarquee :reviews="data.reviews" :lang="lang" />
         </section>
 
         <!-- Smart Multi-Branch Appointment Booking -->
@@ -515,6 +505,7 @@ import BrandMaisonShowcase from './components/BrandMaisonShowcase.vue';
 import CostInstallmentCalculator from './components/CostInstallmentCalculator.vue';
 import GlobalTourismHub from './components/GlobalTourismHub.vue';
 import MobileAppShell from './components/MobileAppShell.vue';
+import ReviewsMarquee from './components/ReviewsMarquee.vue';
 import ServiceDetailModal from './components/ServiceDetailModal.vue';
 import SmartBookingSection from './components/SmartBookingSection.vue';
 import SmileAdvisorQuiz from './components/SmileAdvisorQuiz.vue';

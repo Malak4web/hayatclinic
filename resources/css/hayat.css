@@ -1769,6 +1769,187 @@ a {
     }
 }
 
+/* ==========================================================================
+   DUAL OPPOSING LUXURY MARQUEE REVIEWS SLIDER
+   ========================================================================== */
+
+@keyframes marqueeLeft {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marqueeRight {
+    0% { transform: translate3d(-50%, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+
+.marquee-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    overflow: hidden;
+    padding-block: 0.75rem;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.marquee-row {
+    width: 100%;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    gap: 1.2rem;
+    width: max-content;
+    will-change: transform;
+}
+
+.marquee-track--right {
+    animation: marqueeRight 82s linear infinite;
+}
+
+.marquee-track--left {
+    animation: marqueeLeft 92s linear infinite;
+}
+
+.marquee-row:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-card {
+    width: 365px;
+    flex-shrink: 0;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-gold);
+    border-radius: 24px 14px 24px 14px;
+    padding: 1.45rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.marquee-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--gold-500);
+}
+
+.marquee-card--obsidian {
+    background: linear-gradient(155deg, #201C18 0%, #141210 100%);
+    border-color: rgba(214, 182, 124, 0.34);
+    color: #FBF9F4;
+    border-radius: 14px 24px 14px 24px;
+}
+
+.marquee-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.marquee-author {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.marquee-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--teal-950);
+    color: var(--gold-400);
+    border: 1.5px solid var(--gold-500);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.marquee-avatar--gold {
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+    color: var(--teal-950);
+    border-color: var(--gold-400);
+}
+
+.marquee-name {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--teal-950);
+    line-height: 1.25;
+}
+
+.marquee-card--obsidian .marquee-name {
+    color: #FFFFFF;
+}
+
+.marquee-meta {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--ink-400);
+}
+
+.marquee-card--obsidian .marquee-meta {
+    color: rgba(251, 249, 244, 0.62);
+}
+
+.marquee-g-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gold-100);
+    color: var(--teal-950);
+    border: 1px solid var(--border-gold);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+}
+
+.marquee-g-badge--dark {
+    background: rgba(214, 182, 124, 0.16);
+    color: var(--gold-400);
+}
+
+.marquee-stars {
+    color: var(--gold-500);
+    letter-spacing: 2px;
+    font-size: 0.92rem;
+    line-height: 1;
+}
+
+.marquee-quote {
+    font-size: 0.9rem;
+    line-height: 1.72;
+    color: var(--ink-700);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.marquee-card--obsidian .marquee-quote {
+    color: rgba(251, 249, 244, 0.86);
+}
+
+@media (max-width: 768px) {
+    .marquee-card {
+        width: 295px;
+        padding: 1.15rem 1.2rem;
+    }
+    .marquee-wrap {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
     .hero-grid,

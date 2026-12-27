@@ -273,15 +273,9 @@
                 </div>
             </article>
 
-            <div>
-                <h3 class="m-sec-title" style="margin-bottom:0.65rem;">★★★★★ {{ t.reviews.title }}</h3>
-                <div class="m-rail">
-                    <article v-for="rev in data.reviews" :key="rev.id" class="card" style="flex:0 0 84%; scroll-snap-align:start; padding:1.1rem;">
-                        <div style="color:var(--gold-500); font-size:0.85rem; margin-bottom:0.4rem;">{{ '★'.repeat(rev.rating || 5) }}</div>
-                        <p style="font-size:0.84rem; color:var(--ink-700); margin-bottom:0.6rem;">“{{ lang === 'ar' ? rev.comment_ar : rev.comment_en }}”</p>
-                        <strong style="font-size:0.82rem; color:var(--teal-950);">{{ rev.patient_name }}</strong>
-                    </article>
-                </div>
+            <div style="margin-inline:-1rem;">
+                <h3 class="m-sec-title" style="margin-bottom:0.65rem; padding-inline:1rem;">★★★★★ {{ t.reviews.title }}</h3>
+                <ReviewsMarquee :reviews="data.reviews" :lang="lang" />
             </div>
         </main>
 
@@ -347,6 +341,7 @@ import { computed, ref } from 'vue';
 import BeforeAfterSlider from './BeforeAfterSlider.vue';
 import CostInstallmentCalculator from './CostInstallmentCalculator.vue';
 import GlobalTourismHub from './GlobalTourismHub.vue';
+import ReviewsMarquee from './ReviewsMarquee.vue';
 import SmartBookingSection from './SmartBookingSection.vue';
 import SmileAdvisorQuiz from './SmileAdvisorQuiz.vue';
 
