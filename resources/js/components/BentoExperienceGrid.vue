@@ -82,7 +82,7 @@
                 <div>
                     <span class="eyebrow" style="margin-bottom:0.55rem;">
                         <span class="anim-float-sm" style="display:inline-block;">✈️</span>
-                        {{ lang === 'ar' ? '٣ فروع بغرب القاهرة • وجهة دولية' : '3 West Cairo Flagships • Global Destination' }}
+                        {{ lang === 'ar' ? '٣ فروع في القاهرة والجيزة • وجهة دولية' : '3 Flagship Branches in Cairo • Global Destination' }}
                     </span>
                     <h4 class="editorial-title" style="font-size:1.5rem; color:var(--teal-950); margin-bottom:0.4rem;">
                         {{ lang === 'ar' ? 'الشيخ زايد • 6 أكتوبر • المهندسين' : 'Sheikh Zayed • 6th of October • Mohandessin' }}

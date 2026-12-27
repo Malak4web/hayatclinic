@@ -14,7 +14,7 @@ export const translations = {
             admin: 'لوحة التحكم',
         },
         hero: {
-            badge: 'أعضاء AACD & ESDI • ٣ فروع في غرب القاهرة',
+            badge: 'أعضاء AACD & ESDI • ٣ فروع متميزة في مصر',
             titleStart: 'ابتسامتك الفاخرة',
             titleAccent: 'تبدأ من هنا.',
             desc: 'تجربة طب أسنان هادئة ومصممة خصيصاً لك؛ خطط علاج رقمية دقيقة، عدسات E-Max السويسرية، وزراعة ثلاثية الأبعاد على يد نخبة من الاستشاريين في الشيخ زايد، 6 أكتوبر، والمهندسين.',
@@ -32,7 +32,7 @@ export const translations = {
             { title: 'تعقيم فندقي وطبي عالمي', sub: 'بروتوكولات تعقيم أوروبية Class-B' },
             { title: 'استشاريو AACD و ESDI', sub: 'نخبة أطباء التجميل والزراعة' },
             { title: 'تصميم ابتسامة رقمي 3D', sub: 'مسح ثلاثي الأبعاد بدون طبعات مزعجة' },
-            { title: '٣ فروع في غرب القاهرة', sub: 'الشيخ زايد • 6 أكتوبر • المهندسين' },
+            { title: '٣ فروع في القاهرة والجيزة', sub: 'الشيخ زايد • 6 أكتوبر • المهندسين' },
         ],
         services: {
             eyebrow: 'تخصصاتنا الطبية',
@@ -96,7 +96,7 @@ export const translations = {
         },
         reviews: {
             eyebrow: 'أصوات صنعتها الابتسامة',
-            title: 'ثقة تمتد من غرب القاهرة إلى العالم',
+            title: 'ثقة تمتد من القاهرة إلى العالم',
             sub: 'تجارب يرويها ضيوف عيادات الحياة من مصر والخليج وأوروبا — حيث تتحدث النتائج عن نفسها.',
         },
         booking: {
@@ -119,7 +119,7 @@ export const translations = {
             whatsappConfirm: 'أكّد الميعاد عبر واتساب الفرع',
         },
         branches: {
-            eyebrow: '٣ فروع في غرب القاهرة',
+            eyebrow: '٣ فروع في القاهرة والجيزة',
             title: 'فروعنا ومواعيد العمل',
             sub: 'اختر الفرع الأقرب لك وتواصل معنا مباشرة عبر الهاتف أو واتساب أو خرائط جوجل.',
             call: 'اتصال مباشر',
@@ -153,7 +153,7 @@ export const translations = {
             admin: 'Admin',
         },
         hero: {
-            badge: 'AACD & ESDI Members • 3 West Cairo Branches',
+            badge: 'AACD & ESDI Members • 3 Premier Branches in Egypt',
             titleStart: 'Your Bespoke Smile',
             titleAccent: 'Starts Here.',
             desc: 'A serene, boutique dental experience tailored to you—3D digital smile design, Swiss E-Max veneers, and CBCT-guided implants led by senior specialists in Sheikh Zayed, 6th of October, and Mohandessin.',
@@ -171,7 +171,7 @@ export const translations = {
             { title: 'Hospital-Grade Sterilization', sub: 'European Class-B protocols' },
             { title: 'AACD & ESDI Specialists', sub: 'Cosmetic & implant excellence' },
             { title: '3D Digital Dentistry', sub: 'Zero messy impressions' },
-            { title: '3 West Cairo Locations', sub: 'Sheikh Zayed • October • Mohandessin' },
+            { title: '3 Premier Locations', sub: 'Sheikh Zayed • October • Mohandessin' },
         ],
         services: {
             eyebrow: 'Clinical Excellence',
@@ -235,7 +235,7 @@ export const translations = {
         },
         reviews: {
             eyebrow: 'Voices Behind Every Smile',
-            title: 'Trusted from West Cairo to the World',
+            title: 'Trusted from Cairo to the World',
             sub: 'Stories shared by Al-Hayat Clinics guests from Egypt, the Gulf, and Europe — where craftsmanship speaks for itself.',
         },
         booking: {
@@ -258,7 +258,7 @@ export const translations = {
             whatsappConfirm: 'Confirm via Branch WhatsApp',
         },
         branches: {
-            eyebrow: '3 West Cairo Locations',
+            eyebrow: '3 Premier Locations',
             title: 'Our Branches & Working Hours',
             sub: 'Connect directly with your nearest branch via phone, WhatsApp, or Google Maps.',
             call: 'Call Now',

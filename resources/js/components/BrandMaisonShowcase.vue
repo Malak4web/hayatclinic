@@ -4,7 +4,7 @@
             <!-- Visual Brand Identity Plate -->
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
                 <div style="border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border-gold); background:var(--teal-950); aspect-ratio:1/1; box-shadow:var(--shadow-md);">
-                    <img src="/images/brand/hayat-monogram.jpg" alt="HAYAT Architectural Monogram" style="width:100%; height:100%; object-fit:cover;" />
+                    <img src="/images/official/logo-luxury.jpg" alt="شعار عيادات الحياة الرسمي" style="width:100%; height:100%; object-fit:cover;" />
                 </div>
                 <div style="border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border-gold); aspect-ratio:1/1; box-shadow:var(--shadow-md);">
                     <img src="/images/brand/hayat-collateral.jpg" alt="HAYAT Luxury Collateral & Warranty Passport" style="width:100%; height:100%; object-fit:cover;" />
@@ -36,10 +36,10 @@
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
                     <div class="card" style="padding:1.15rem;">
                         <strong style="display:block; color:var(--teal-900); margin-bottom:0.25rem;">
-                            {{ lang === 'ar' ? 'مونوجرام H المعماري' : 'The Architectural H Monogram' }}
+                            {{ lang === 'ar' ? 'شعار عيادات الحياة الذهبي' : 'Signature Al-Hayat Emblem' }}
                         </strong>
                         <span style="font-size:0.84rem; color:var(--ink-500);">
-                            {{ lang === 'ar' ? 'شعار هندسي ناعم يُحفر على الزجاج وجواز الضمان السويسري.' : 'Minimalist gold mark engraved across our suites & warranty passports.' }}
+                            {{ lang === 'ar' ? 'هوية بصرية راقية محفورة على أجنحة العيادة وجواز الضمان السويسري.' : 'Refined golden emblem engraved across our suites & warranty passports.' }}
                         </span>
                     </div>
                     <div class="card" style="padding:1.15rem;">

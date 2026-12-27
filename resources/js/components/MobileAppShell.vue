@@ -3,7 +3,7 @@
         <!-- Native App Top Bar -->
         <header class="m-topbar">
             <div class="m-brand" @click="activeTab = 'home'">
-                <img src="/images/brand/hayat-monogram.jpg" alt="HAYAT" class="m-logo" />
+                <img src="/images/official/logo-luxury.jpg" alt="عيادات الحياة" class="m-logo" />
                 <div>
                     <span class="m-brand-title">{{ lang === 'ar' ? 'عيادات الحياة' : 'AL-HAYAT CLINICS' }}</span>
                     <button type="button" class="m-branch-pill" @click.stop="activeTab = 'branches'">
@@ -25,7 +25,7 @@
             <div class="m-hero-card">
                 <img src="/images/brand/reception-atelier.jpg" alt="HAYAT Dental Maison" />
                 <div class="m-hero-overlay">
-                    <span class="m-hero-badge">✦ {{ lang === 'ar' ? 'AACD & ESDI • ٣ فروع بغرب القاهرة' : 'AACD & ESDI • 3 West Cairo Suites' }}</span>
+                    <span class="m-hero-badge">✦ {{ lang === 'ar' ? 'AACD & ESDI • ٣ فروع متميزة' : 'AACD & ESDI • 3 Premier Suites' }}</span>
                     <h1 class="m-hero-title editorial-title">
                         {{ lang === 'ar' ? 'ابتسامتك الفاخرة تبدأ من هنا.' : 'Your Bespoke Smile Starts Here.' }}
                     </h1>

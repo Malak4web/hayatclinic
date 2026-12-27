@@ -15,8 +15,8 @@
             <div class="container header-inner">
                 <a href="#top" class="brand">
                     <img
-                        src="/images/brand/hayat-monogram.jpg"
-                        alt="HAYAT Dental Maison Monogram"
+                        src="/images/official/logo-luxury.jpg"
+                        alt="عيادات الحياة لطب الأسنان"
                         class="brand-logo-img"
                     />
                     <div class="brand-text">
@@ -258,9 +258,9 @@
         <section id="global-tourism" class="section section--dark">
             <div class="container">
                 <div class="section-header section-header--center">
-                    <span class="eyebrow eyebrow--dark">✈️ {{ lang === 'ar' ? 'وجهة عالمية لطب الأسنان في القاهرة' : 'International Dental Destination — West Cairo' }}</span>
+                    <span class="eyebrow eyebrow--dark">✈️ {{ lang === 'ar' ? 'وجهة عالمية لطب الأسنان في القاهرة' : 'International Dental Destination — Cairo' }}</span>
                     <h2 class="section-title editorial-title">
-                        {{ lang === 'ar' ? 'ابتسامة بمواصفات سويسرية.. في قلب القاهرة' : 'Swiss-Grade Dentistry in the Heart of West Cairo' }}
+                        {{ lang === 'ar' ? 'ابتسامة بمواصفات سويسرية.. في قلب القاهرة' : 'Swiss-Grade Dentistry in the Heart of Cairo' }}
                     </h2>
                     <p class="section-subtitle">
                         {{ lang === 'ar' ? 'نستقبل مرضانا من الخليج وأوروبا وأمريكا بخطة علاجية مضمونة في ٥ أيام فقط وبوفر يصل إلى ٧٤٪.' : 'Welcoming international patients from the Gulf, Europe, and North America with a precision 5-day VIP smile protocol.' }}
@@ -438,7 +438,7 @@
                 <div class="footer-grid">
                     <div>
                         <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:0.85rem;">
-                            <img src="/images/brand/hayat-monogram.jpg" alt="Al-Hayat Logo" class="brand-logo-img" />
+                            <img src="/images/official/logo-luxury.jpg" alt="عيادات الحياة لطب الأسنان" class="brand-logo-img" />
                             <strong style="font-size:1.25rem; color:#fff;">{{ t.brandName }}</strong>
                         </div>
                         <p style="font-size:0.9rem; color:rgba(255,255,255,0.72); max-width:360px; margin-bottom:1.25rem;">{{ t.footer.about }}</p>
