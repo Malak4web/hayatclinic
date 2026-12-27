@@ -50,27 +50,19 @@ class BookingController extends Controller
             'patient_name' => ['required', 'string', 'min:2', 'max:120'],
             'patient_phone' => ['required', 'string', 'min:8', 'max:30'],
             'patient_email' => ['nullable', 'email', 'max:150'],
-            'appointment_date' => ['required', 'date', 'after_or_equal:today'],
-            'time_slot' => ['required', 'string', 'max:20'],
+            'appointment_date' => ['nullable', 'date', 'after_or_equal:today'],
+            'time_slot' => ['nullable', 'string', 'max:20'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $exists = Appointment::where('branch_id', $validated['branch_id'])
-            ->where('appointment_date', $validated['appointment_date'])
-            ->where('time_slot', $validated['time_slot'])
-            ->where('status', '!=', 'cancelled')
-            ->when(! empty($validated['doctor_id']), fn ($q) => $q->where('doctor_id', $validated['doctor_id']))
-            ->exists();
-
-        if ($exists) {
-            return response()->json([
-                'message' => 'This time slot was just booked. Please select another time.',
-            ], 422);
-        }
+        $date = $validated['appointment_date'] ?? now()->toDateString();
+        $slot = $validated['time_slot'] ?? 'Flexible';
 
         $code = 'HYT-B'.now()->format('y').'-'.strtoupper(Str::random(4));
         $appointment = Appointment::create([
             ...$validated,
+            'appointment_date' => $date,
+            'time_slot' => $slot,
             'booking_code' => $code,
             'status' => 'pending',
         ]);
