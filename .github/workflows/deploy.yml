@@ -17,7 +17,7 @@ on:
 
 concurrency:
   group: deploy-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
@@ -224,8 +224,9 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSHPASS: ${{ secrets.SSH_PASSWORD }}
         run: |
-          SSH_OPTS="-o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -p ${SSH_PORT}"
-          SCP_OPTS="-o StrictHostKeyChecking=accept-new -P ${SSH_PORT}"
+          SSH_MUX="/tmp/ssh_mux_${GITHUB_RUN_ID}"
+          SSH_OPTS="-4 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=25 -o ServerAliveInterval=30 -o ControlMaster=auto -o ControlPath=${SSH_MUX} -o ControlPersist=300 -p ${SSH_PORT}"
+          SCP_OPTS="-4 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=25 -o ControlMaster=auto -o ControlPath=${SSH_MUX} -o ControlPersist=300 -P ${SSH_PORT}"
 
           if [ "$SSH_AUTH_MODE" = "key" ]; then
             SSH_CMD="ssh $SSH_OPTS -i ~/.ssh/id_deploy"
@@ -235,15 +236,31 @@ jobs:
             SCP_CMD="sshpass -e scp $SCP_OPTS"
           fi
 
+          retry_cmd() {
+            local attempt=1
+            local max_attempts=4
+            until "$@"; do
+              if [ "$attempt" -ge "$max_attempts" ]; then
+                echo "::error::Command failed after ${max_attempts} attempts."
+                return 1
+              fi
+              echo "==> Attempt ${attempt} failed; retrying in 15s..."
+              attempt=$((attempt + 1))
+              sleep 15
+            done
+          }
+
           REMOTE_TMP="${DEPLOY_PATH}/.deploy_tmp_${GITHUB_RUN_ID}"
 
           echo "==> Target Hostinger directory: ${DEPLOY_PATH}"
-          echo "==> Creating remote staging directory..."
-          $SSH_CMD "${SSH_USER}@${SSH_HOST}" "mkdir -p '${REMOTE_TMP}' && chmod 700 '${REMOTE_TMP}'"
+          echo "==> Creating remote staging directory (single multiplexed SSH connection)..."
+          retry_cmd $SSH_CMD "${SSH_USER}@${SSH_HOST}" "mkdir -p '${REMOTE_TMP}' && chmod 700 '${REMOTE_TMP}'"
 
           echo "==> Uploading production bundle and deploy script..."
-          $SCP_CMD /tmp/release.tar.gz /tmp/deploy_vars.sh .github/scripts/deploy.sh "${SSH_USER}@${SSH_HOST}:${REMOTE_TMP}/"
+          retry_cmd $SCP_CMD /tmp/release.tar.gz /tmp/deploy_vars.sh .github/scripts/deploy.sh "${SSH_USER}@${SSH_HOST}:${REMOTE_TMP}/"
 
           echo "==> Running deployment on Hostinger..."
           $SSH_CMD "${SSH_USER}@${SSH_HOST}" "chmod 600 '${REMOTE_TMP}/deploy_vars.sh' && chmod +x '${REMOTE_TMP}/deploy.sh' && bash '${REMOTE_TMP}/deploy.sh' '${REMOTE_TMP}'"
+
+          ssh -O exit -o ControlPath="${SSH_MUX}" "${SSH_USER}@${SSH_HOST}" 2>/dev/null || true
 
