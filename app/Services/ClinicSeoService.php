@@ -125,7 +125,7 @@ class ClinicSeoService
             'intro' => $meta['intro'],
             'jsonLd' => $jsonLd,
             'clinicData' => $data,
-            'googleVerification' => env('GOOGLE_SITE_VERIFICATION', ''),
+            'googleVerification' => env('GOOGLE_SITE_VERIFICATION', 'l3CKqbu5pnavopktY_tAgfhjAzeTm78uIvlHbC0MGrs'),
         ];
     }
 
