@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\ClinicSeoService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -55,7 +56,7 @@ class SeoController extends Controller
             ->header('Cache-Control', 'public, max-age=3600');
     }
 
-    public function manifest(Request $request): Response
+    public function manifest(Request $request): JsonResponse
     {
         $baseUrl = $this->seo->baseUrl($request);
 
