@@ -60,6 +60,41 @@
     <script type="application/ld+json">{!! json_encode($seo['jsonLd'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
 @endif
 
+@if (!$seo['isAdmin'] && !empty($seo['ga4Id']))
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ $seo['ga4Id'] }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', '{{ $seo['ga4Id'] }}', { send_page_view: true });
+        document.addEventListener('click', function(e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            var href = a.getAttribute('href') || '';
+            if (href.indexOf('wa.me/') !== -1) {
+                gtag('event', 'whatsapp_click', { link_url: href, page_path: location.pathname });
+            } else if (href.indexOf('tel:') === 0) {
+                gtag('event', 'phone_click', { phone_number: href.replace('tel:', ''), page_path: location.pathname });
+            } else if (href.indexOf('maps.google.com') !== -1) {
+                gtag('event', 'directions_click', { link_url: href, page_path: location.pathname });
+            }
+        }, { passive: true });
+    </script>
+@endif
+
+@if (!$seo['isAdmin'] && !empty($seo['clarityId']))
+    <!-- Microsoft Clarity (Heatmaps & Session Recordings) -->
+    <script>
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "{{ $seo['clarityId'] }}");
+    </script>
+@endif
+
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/js/app.js'])
     @else

@@ -882,8 +882,20 @@ function navigate(path) {
         : clean;
     if (window.location.pathname !== browserPath) {
         window.history.pushState({}, '', browserPath);
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'page_view', {
+                page_path: browserPath,
+                page_title: document.title,
+            });
+        }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function trackConversion(eventName, params = {}) {
+    if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+    }
 }
 
 function toggleLang() {
