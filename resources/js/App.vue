@@ -140,6 +140,34 @@
             </div>
         </section>
 
+        <!-- Doctors Showcase (Elevated High for Immediate Clinical Trust) -->
+        <section id="doctors" class="section section--alt">
+            <div class="container">
+                <div class="section-header section-header--center">
+                    <span class="eyebrow">{{ t.doctors.eyebrow }}</span>
+                    <h2 class="section-title editorial-title">{{ t.doctors.title }}</h2>
+                    <p class="section-subtitle">{{ t.doctors.sub }}</p>
+                </div>
+
+                <div class="grid-3">
+                    <article v-for="doc in data.doctors" :key="doc.id" class="card doctor-card">
+                        <div class="doctor-photo">
+                            <img :src="doc.avatar_url || '/images/official/interior-suite-enhanced.jpg'" :alt="lang === 'ar' ? doc.name_ar : doc.name_en" />
+                        </div>
+                        <div class="doctor-body">
+                            <span class="doctor-cred">{{ doc.credentials }} • +{{ doc.experience_years }} {{ t.doctors.yearsExp }}</span>
+                            <h3 style="font-size:1.25rem; color:var(--teal-900); font-weight:800;">{{ lang === 'ar' ? doc.name_ar : doc.name_en }}</h3>
+                            <p style="font-size:0.86rem; font-weight:700; color:var(--teal-700); margin-bottom:0.7rem;">{{ lang === 'ar' ? doc.title_ar : doc.title_en }}</p>
+                            <p style="font-size:0.88rem; color:var(--ink-500); margin-bottom:1.25rem; flex:1;">{{ lang === 'ar' ? doc.bio_ar : doc.bio_en }}</p>
+                            <button type="button" class="btn btn--outline btn--sm" style="width:100%;" @click="jumpToBooking({ doctorId: doc.id, branchId: doc.primary_branch_id })">
+                                {{ t.doctors.bookDoctor }} {{ lang === 'ar' ? doc.name_ar : doc.name_en }}
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- New HAYAT Brand Identity Showcase -->
         <section id="brand-maison" class="section section--alt">
             <div class="container">
@@ -335,36 +363,8 @@
             </div>
         </section>
 
-        <!-- Doctors Showcase (Real Official Portraits of Dr. Wessam & Dr. Ghassan) -->
-        <section id="doctors" class="section section--alt">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow">{{ t.doctors.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.doctors.title }}</h2>
-                    <p class="section-subtitle">{{ t.doctors.sub }}</p>
-                </div>
-
-                <div class="grid-3">
-                    <article v-for="doc in data.doctors" :key="doc.id" class="card doctor-card">
-                        <div class="doctor-photo">
-                            <img :src="doc.avatar_url || '/images/official/interior-suite-enhanced.jpg'" :alt="lang === 'ar' ? doc.name_ar : doc.name_en" />
-                        </div>
-                        <div class="doctor-body">
-                            <span class="doctor-cred">{{ doc.credentials }} • +{{ doc.experience_years }} {{ t.doctors.yearsExp }}</span>
-                            <h3 style="font-size:1.25rem; color:var(--teal-900); font-weight:800;">{{ lang === 'ar' ? doc.name_ar : doc.name_en }}</h3>
-                            <p style="font-size:0.86rem; font-weight:700; color:var(--teal-700); margin-bottom:0.7rem;">{{ lang === 'ar' ? doc.title_ar : doc.title_en }}</p>
-                            <p style="font-size:0.88rem; color:var(--ink-500); margin-bottom:1.25rem; flex:1;">{{ lang === 'ar' ? doc.bio_ar : doc.bio_en }}</p>
-                            <button type="button" class="btn btn--outline btn--sm" style="width:100%;" @click="jumpToBooking({ doctorId: doc.id, branchId: doc.primary_branch_id })">
-                                {{ t.doctors.bookDoctor }} {{ lang === 'ar' ? doc.name_ar : doc.name_en }}
-                            </button>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
         <!-- Google Reviews -->
-        <section class="section">
+        <section class="section section--alt">
             <div class="container">
                 <div class="section-header section-header--center">
                     <span class="eyebrow">★★★★★ {{ t.reviews.eyebrow }}</span>

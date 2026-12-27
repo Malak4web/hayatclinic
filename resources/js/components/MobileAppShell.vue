@@ -88,6 +88,26 @@
                 </div>
             </div>
 
+            <!-- Horizontal Swipeable Doctors Rail (Elevated High) -->
+            <div>
+                <div class="m-sec-head">
+                    <h2 class="m-sec-title">{{ lang === 'ar' ? 'استشاريو عيادات الحياة' : 'Senior Specialists' }}</h2>
+                </div>
+                <div class="m-rail">
+                    <article v-for="doc in data.doctors" :key="doc.id" class="m-doctor-slide">
+                        <img :src="doc.avatar_url || '/images/brand/suite-atelier.jpg'" :alt="lang === 'ar' ? doc.name_ar : doc.name_en" />
+                        <div style="padding:0.95rem;">
+                            <span style="font-size:0.7rem; font-weight:700; color:var(--gold-600); display:block;">{{ doc.credentials }}</span>
+                            <strong style="font-size:0.98rem; color:var(--teal-950); display:block;">{{ lang === 'ar' ? doc.name_ar : doc.name_en }}</strong>
+                            <span style="font-size:0.76rem; color:var(--ink-500); display:block; margin-bottom:0.75rem;">{{ lang === 'ar' ? doc.title_ar : doc.title_en }}</span>
+                            <button type="button" class="btn btn--primary btn--sm" style="width:100%;" @click="goBook({ doctorId: doc.id, branchId: doc.primary_branch_id })">
+                                {{ lang === 'ar' ? 'احجز موعد' : 'Book Specialist' }}
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
             <!-- Horizontal Swipeable Services Carousel -->
             <div>
                 <div class="m-sec-head">
@@ -135,26 +155,6 @@
                     <span style="font-size:0.76rem; color:rgba(251,249,244,0.72);">
                         {{ lang === 'ar' ? 'مع كل عدسة E-Max أو زرعة تيتانيوم.' : 'Issued with every veneer & implant.' }}
                     </span>
-                </div>
-            </div>
-
-            <!-- Horizontal Swipeable Doctors Rail -->
-            <div>
-                <div class="m-sec-head">
-                    <h2 class="m-sec-title">{{ lang === 'ar' ? 'استشاريو عيادات الحياة' : 'Senior Specialists' }}</h2>
-                </div>
-                <div class="m-rail">
-                    <article v-for="doc in data.doctors" :key="doc.id" class="m-doctor-slide">
-                        <img :src="doc.avatar_url || '/images/brand/suite-atelier.jpg'" :alt="lang === 'ar' ? doc.name_ar : doc.name_en" />
-                        <div style="padding:0.95rem;">
-                            <span style="font-size:0.7rem; font-weight:700; color:var(--gold-600); display:block;">{{ doc.credentials }}</span>
-                            <strong style="font-size:0.98rem; color:var(--teal-950); display:block;">{{ lang === 'ar' ? doc.name_ar : doc.name_en }}</strong>
-                            <span style="font-size:0.76rem; color:var(--ink-500); display:block; margin-bottom:0.75rem;">{{ lang === 'ar' ? doc.title_ar : doc.title_en }}</span>
-                            <button type="button" class="btn btn--primary btn--sm" style="width:100%;" @click="goBook({ doctorId: doc.id, branchId: doc.primary_branch_id })">
-                                {{ lang === 'ar' ? 'احجز موعد' : 'Book Specialist' }}
-                            </button>
-                        </div>
-                    </article>
                 </div>
             </div>
 
