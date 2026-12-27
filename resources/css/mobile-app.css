@@ -333,23 +333,24 @@
     box-shadow: 0 4px 12px rgba(20, 18, 16, 0.18);
 }
 
-/* ---------- Frosted Obsidian Bottom Tab Bar ---------- */
+/* ---------- Clean Frosted Obsidian Bottom Tab Bar ---------- */
 .m-tabbar {
     position: fixed;
-    bottom: 0.65rem;
-    left: 0.75rem;
-    right: 0.75rem;
+    bottom: 0.7rem;
+    left: 0.85rem;
+    right: 0.85rem;
     z-index: 150;
     background: rgba(20, 18, 16, 0.94);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(184, 147, 82, 0.38);
-    border-radius: 24px;
-    padding: 0.45rem 0.35rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(214, 182, 124, 0.24);
+    border-radius: 22px;
+    padding: 0.42rem 0.45rem calc(0.42rem + env(safe-area-inset-bottom, 0px));
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     align-items: center;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    gap: 0.2rem;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
 }
 
 .m-tab {
@@ -357,44 +358,51 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.18rem;
-    background: none;
+    gap: 0.22rem;
+    background: transparent;
     border: none;
+    border-radius: 14px;
     text-decoration: none;
-    color: rgba(251, 249, 244, 0.58);
+    color: rgba(251, 249, 244, 0.56);
     font-size: 0.66rem;
     font-weight: 700;
     cursor: pointer;
-    padding: 0.25rem 0;
-    transition: color 0.2s ease, transform 0.2s ease;
+    padding: 0.42rem 0.2rem 0.34rem;
+    transition: color 0.2s ease, background 0.2s ease;
 }
 
-.m-tab-icon {
-    font-size: 1.15rem;
-    line-height: 1;
+.m-tab-svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.m-tab-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background 0.2s ease;
 }
 
 .m-tab.is-active {
     color: var(--gold-400);
 }
 
-.m-tab--center {
-    position: relative;
-    top: -14px;
+.m-tab.is-active .m-tab-dot {
+    background: var(--gold-400);
 }
 
-.m-tab-fab {
-    width: 50px;
-    height: 50px;
-    border-radius: 18px;
+.m-tab--book {
     background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
     color: var(--teal-950);
-    display: grid;
-    place-items: center;
-    font-size: 1.25rem;
-    font-weight: 900;
-    box-shadow: 0 10px 24px rgba(184, 147, 82, 0.45);
-    border: 2px solid #F5F0E6;
+    padding: 0.48rem 0.25rem;
+    border-radius: 15px;
+}
+
+.m-tab--book.is-active {
+    color: var(--teal-950);
+    filter: brightness(1.06);
 }
 
 /* ---------- Native Bottom Sheet Modal ---------- */

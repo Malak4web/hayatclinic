@@ -6,8 +6,15 @@
                 <img src="/images/official/logo-luxury.jpg" alt="عيادات الحياة" class="m-logo" />
                 <div>
                     <span class="m-brand-title">{{ lang === 'ar' ? 'عيادات الحياة' : 'AL-HAYAT CLINICS' }}</span>
-                    <button type="button" class="m-branch-pill" @click.stop="activeTab = 'branches'">
-                        📍 {{ activeBranchLabel }} ▾
+                    <button type="button" class="m-branch-pill" @click.stop="switchTab('branches', '/branches')">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                            <circle cx="12" cy="11" r="2.2" />
+                        </svg>
+                        <span>{{ activeBranchLabel }}</span>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -75,23 +82,33 @@
                 </div>
                 <div class="m-rail">
                     <button type="button" class="m-quick-chip" @click="openBookSub('calc')">
-                        <span class="m-quick-icon anim-float-sm">✦</span>
+                        <span class="m-quick-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3" /><path d="M8 7h8M8 12h8M8 16h5" /></svg>
+                        </span>
                         <span>{{ lang === 'ar' ? 'خطتك العلاجية' : 'Plan Builder' }}</span>
                     </button>
-                    <button type="button" class="m-quick-chip" @click="activeTab = 'tourism'">
-                        <span class="m-quick-icon anim-float">✈️</span>
-                        <span>{{ lang === 'ar' ? 'سياحة علاجية' : 'Fly-In VIP' }}</span>
+                    <button type="button" class="m-quick-chip" @click="switchTab('tourism', '/tourism')">
+                        <span class="m-quick-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" /></svg>
+                        </span>
+                        <span>{{ lang === 'ar' ? 'سياحة علاجية' : 'Global VIP' }}</span>
                     </button>
-                    <button type="button" class="m-quick-chip" @click="activeTab = 'cases'">
-                        <span class="m-quick-icon anim-breathe">✨</span>
+                    <button type="button" class="m-quick-chip" @click="switchTab('cases', '/cases')">
+                        <span class="m-quick-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M12 5v14" /></svg>
+                        </span>
                         <span>{{ lang === 'ar' ? 'قبل وبعد' : 'Before/After' }}</span>
                     </button>
                     <button type="button" class="m-quick-chip" @click="openBookSub('quiz')">
-                        <span class="m-quick-icon">🎯</span>
+                        <span class="m-quick-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m9 12 2 2 4-4" /></svg>
+                        </span>
                         <span>{{ lang === 'ar' ? 'مستشار الابتسامة' : 'Smile Quiz' }}</span>
                     </button>
-                    <button type="button" class="m-quick-chip" @click="activeTab = 'branches'">
-                        <span class="m-quick-icon">📍</span>
+                    <button type="button" class="m-quick-chip" @click="switchTab('branches', '/branches')">
+                        <span class="m-quick-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" /><circle cx="12" cy="11" r="2.2" /></svg>
+                        </span>
                         <span>{{ lang === 'ar' ? 'فروعنا الـ ٣' : '3 Branches' }}</span>
                     </button>
                 </div>
@@ -343,27 +360,46 @@
             </div>
         </div>
 
-        <!-- Frosted Obsidian Floating Bottom Tab Bar (Real Crawl-Friendly <a href> Links for Mobile-First SEO) -->
+        <!-- Clean Frosted Obsidian Bottom Tab Bar (Crisp Custom SVGs + Crawl-Friendly Links) -->
         <nav class="m-tabbar" aria-label="Mobile App Navigation">
             <a :href="hrefPrefix + '/'" class="m-tab" :class="{ 'is-active': activeTab === 'home' }" @click.prevent="switchTab('home', '/')">
-                <span class="m-tab-icon">⌂</span>
+                <svg class="m-tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 10.5 12 3l9 7.5" />
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+                </svg>
                 <span>{{ lang === 'ar' ? 'الرئيسية' : 'Home' }}</span>
+                <span class="m-tab-dot" aria-hidden="true"></span>
             </a>
             <a :href="hrefPrefix + '/cases'" class="m-tab" :class="{ 'is-active': activeTab === 'cases' }" @click.prevent="switchTab('cases', '/cases')">
-                <span class="m-tab-icon">✦</span>
+                <svg class="m-tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="3" />
+                    <path d="M12 4v16" />
+                </svg>
                 <span>{{ lang === 'ar' ? 'قبل وبعد' : 'Cases' }}</span>
+                <span class="m-tab-dot" aria-hidden="true"></span>
             </a>
-            <a :href="hrefPrefix + '/booking'" class="m-tab m-tab--center" :class="{ 'is-active': activeTab === 'book' }" @click.prevent="openBookSub('book')">
-                <span class="m-tab-fab anim-breathe">✦</span>
-                <span style="margin-top:0.2rem; color:var(--gold-400);">{{ lang === 'ar' ? 'احجز' : 'Book' }}</span>
+            <a :href="hrefPrefix + '/booking'" class="m-tab m-tab--book" :class="{ 'is-active': activeTab === 'book' }" @click.prevent="openBookSub('book')">
+                <svg class="m-tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="3" />
+                    <path d="M16 3v4M8 3v4M3 10h18" />
+                </svg>
+                <span>{{ lang === 'ar' ? 'احجز' : 'Book' }}</span>
             </a>
             <a :href="hrefPrefix + '/tourism'" class="m-tab" :class="{ 'is-active': activeTab === 'tourism' }" @click.prevent="switchTab('tourism', '/tourism')">
-                <span class="m-tab-icon">✈️</span>
-                <span>{{ lang === 'ar' ? 'السياحة' : 'VIP' }}</span>
+                <svg class="m-tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
+                </svg>
+                <span>{{ lang === 'ar' ? 'السياحة' : 'Global' }}</span>
+                <span class="m-tab-dot" aria-hidden="true"></span>
             </a>
             <a :href="hrefPrefix + '/branches'" class="m-tab" :class="{ 'is-active': activeTab === 'branches' }" @click.prevent="switchTab('branches', '/branches')">
-                <span class="m-tab-icon">📍</span>
+                <svg class="m-tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                </svg>
                 <span>{{ lang === 'ar' ? 'الفروع' : 'Branches' }}</span>
+                <span class="m-tab-dot" aria-hidden="true"></span>
             </a>
         </nav>
     </div>
