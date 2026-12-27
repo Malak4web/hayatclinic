@@ -73,6 +73,10 @@
                 </div>
 
                 <div class="form-group form-group--full">
+                    <div style="display:flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.65rem 1rem; border-radius:12px; background:var(--gold-100); border:1px solid var(--border-gold); font-size:0.82rem; font-weight:700; color:var(--teal-950); margin-bottom:0.8rem;">
+                        <span style="color:var(--gold-600);">★★★★★</span>
+                        <span>{{ lang === 'ar' ? '«مواعيد محترمة ومظبوطة بدون انتظار وتعقيم على أعلى مستوى» — تقييم 4.8★ على Google' : '“Punctual appointments with zero waiting & spotless sterilization” — 4.8★ on Google' }}</span>
+                    </div>
                     <button type="submit" class="btn btn--primary" :disabled="loading || !form.time_slot" style="width:100%; padding-block:1rem;">
                         {{ loading ? (lang === 'ar' ? 'جاري تأكيد الميعاد...' : 'Confirming...') : t.booking.confirm }}
                     </button>

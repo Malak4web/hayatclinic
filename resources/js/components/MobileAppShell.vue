@@ -59,6 +59,15 @@
                 </div>
             </div>
 
+            <!-- Elevated Top Dual Opposing Reviews Marquee on Mobile Home -->
+            <div style="margin-inline:-1rem;">
+                <div class="m-sec-head" style="padding-inline:1rem;">
+                    <h2 class="m-sec-title">★★★★★ {{ t.reviews.eyebrow }}</h2>
+                    <button type="button" class="m-sec-link" @click="goBook()">{{ lang === 'ar' ? 'احجز الآن ←' : 'Book →' }}</button>
+                </div>
+                <ReviewsMarquee :reviews="data.reviews" :lang="lang" />
+            </div>
+
             <!-- Quick-Action App Stories Rail -->
             <div>
                 <div class="m-sec-head">

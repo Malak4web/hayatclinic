@@ -59,7 +59,18 @@
                     </div>
                 </div>
 
-                <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.12); display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between;">
+                <div style="margin-top:1.25rem; padding:1rem 1.15rem; border-radius:14px; background:rgba(214,182,124,0.1); border:1px solid rgba(214,182,124,0.3);">
+                    <div style="color:var(--gold-400); font-size:0.76rem; margin-bottom:0.25rem;">★★★★★ • {{ lang === 'ar' ? 'شهادة ضيف من السعودية وسلطنة عُمان على Google' : 'Verified GCC Guest Endorsement on Google' }}</div>
+                    <p style="font-size:0.84rem; color:rgba(255,255,255,0.9); margin-bottom:0.25rem;">
+                        {{ lang === 'ar'
+                            ? '«سافرت من السعودية خصيصاً لعمل الابتسامة في عيادات الحياة — إمكانيات تفوق كبرى المستشفيات وتعامل يخليك مطمئن تماماً.»'
+                            : '“Traveled from Saudi Arabia specifically for my smile at Al-Hayat Clinics — capabilities surpassing major hospitals with total peace of mind.”'
+                        }}
+                    </p>
+                    <span style="font-size:0.76rem; color:var(--gold-400); font-weight:700;">— Khaled &amp; Ahmed A.B (KSA / Oman)</span>
+                </div>
+
+                <div style="margin-top:1.25rem; padding-top:1.15rem; border-top:1px solid rgba(255,255,255,0.12); display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between;">
                     <span style="font-size:0.82rem; color:rgba(255,255,255,0.78);">
                         ✦ {{ lang === 'ar' ? 'فرعا الشيخ زايد و6 أكتوبر على بُعد ١٥ دقيقة من المتحف المصري الكبير والأهرامات.' : 'Sheikh Zayed & 6th of October branches are 15 mins from the Grand Egyptian Museum & Pyramids.' }}
                     </span>

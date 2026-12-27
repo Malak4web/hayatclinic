@@ -133,6 +133,23 @@
             </div>
         </div>
 
+        <!-- Google Reviews — Elevated FIRST Section (Dual Opposing Luxury Marquee + Direct Conversion CTA) -->
+        <section id="reviews" class="section section--alt" style="overflow:hidden;">
+            <div class="container">
+                <div class="section-header section-header--center">
+                    <span class="eyebrow">★★★★★ {{ t.reviews.eyebrow }}</span>
+                    <h2 class="section-title editorial-title">{{ t.reviews.title }}</h2>
+                    <p class="section-subtitle">{{ t.reviews.sub }}</p>
+                </div>
+            </div>
+            <ReviewsMarquee :reviews="data.reviews" :lang="lang" />
+            <div class="container" style="text-align:center; margin-top:2.2rem;">
+                <a href="#booking" class="btn btn--primary">
+                    {{ lang === 'ar' ? 'ابدأ تجربتك الآن — احجز موعدك' : 'Begin Your Experience — Book Now' }}
+                </a>
+            </div>
+        </section>
+
         <!-- Bento Luxury Experience Grid -->
         <section class="section">
             <div class="container">
@@ -158,7 +175,15 @@
                             <span class="doctor-cred">{{ doc.credentials }} • +{{ doc.experience_years }} {{ t.doctors.yearsExp }}</span>
                             <h3 style="font-size:1.25rem; color:var(--teal-900); font-weight:800;">{{ lang === 'ar' ? doc.name_ar : doc.name_en }}</h3>
                             <p style="font-size:0.86rem; font-weight:700; color:var(--teal-700); margin-bottom:0.7rem;">{{ lang === 'ar' ? doc.title_ar : doc.title_en }}</p>
-                            <p style="font-size:0.88rem; color:var(--ink-500); margin-bottom:1.25rem; flex:1;">{{ lang === 'ar' ? doc.bio_ar : doc.bio_en }}</p>
+                            <p style="font-size:0.88rem; color:var(--ink-500); margin-bottom:0.9rem; flex:1;">{{ lang === 'ar' ? doc.bio_ar : doc.bio_en }}</p>
+                            <div
+                                v-if="doctorQuote(doc.id)"
+                                style="padding:0.75rem 0.9rem; border-radius:12px; background:var(--bg-ivory); border-inline-start:3px solid var(--gold-500); margin-bottom:1rem; font-size:0.8rem; color:var(--ink-700);"
+                            >
+                                <div style="color:var(--gold-500); font-size:0.74rem; margin-bottom:0.15rem;">★★★★★ • Google</div>
+                                <div>“{{ doctorQuote(doc.id)[lang] }}”</div>
+                                <strong style="display:block; font-size:0.74rem; color:var(--teal-950); margin-top:0.2rem;">— {{ doctorQuote(doc.id).author }}</strong>
+                            </div>
                             <button type="button" class="btn btn--outline btn--sm" style="width:100%;" @click="jumpToBooking({ doctorId: doc.id, branchId: doc.primary_branch_id })">
                                 {{ t.doctors.bookDoctor }} {{ lang === 'ar' ? doc.name_ar : doc.name_en }}
                             </button>
@@ -363,18 +388,6 @@
             </div>
         </section>
 
-        <!-- Google Reviews — Dual Opposing Luxury Marquee -->
-        <section class="section section--alt" style="overflow:hidden;">
-            <div class="container">
-                <div class="section-header section-header--center">
-                    <span class="eyebrow">★★★★★ {{ t.reviews.eyebrow }}</span>
-                    <h2 class="section-title editorial-title">{{ t.reviews.title }}</h2>
-                    <p class="section-subtitle">{{ t.reviews.sub }}</p>
-                </div>
-            </div>
-            <ReviewsMarquee :reviews="data.reviews" :lang="lang" />
-        </section>
-
         <!-- Smart Multi-Branch Appointment Booking -->
         <section id="booking" class="section section--alt">
             <div class="container">
@@ -551,6 +564,28 @@ const data = reactive({
 
 const t = computed(() => translations[lang.value]);
 const caseCategories = ['all', 'hollywood', 'veneers', 'implants'];
+
+const DOCTOR_QUOTES = {
+    1: {
+        author: 'Rakia Ibrahim',
+        ar: 'دكتور وسام الدين ممتاز وبيشرح الحالة بالتفاصيل والصور وبيدي المريض وقته الكامل.',
+        en: 'Dr. Wessam explains every detail with visuals and gives each patient unhurried attention.',
+    },
+    2: {
+        author: 'Khaled • KSA',
+        ar: 'سافرت من السعودية خصيصاً لعمل الابتسامة — يد د. غسان واحترافيته لا تُضاهى.',
+        en: 'Traveled from Saudi Arabia specifically for Dr. Ghassan’s unmatched skill and professionalism.',
+    },
+    3: {
+        author: 'Elghazi Boushra',
+        ar: 'شغلهم الرائع وتبسيطهم للأشياء يخلي الواحد في قمة السعادة — أحسن عيادة في مصر.',
+        en: 'Exceptional artistry and effortless reassurance — truly the finest clinic in Egypt.',
+    },
+};
+
+function doctorQuote(id) {
+    return DOCTOR_QUOTES[id] || null;
+}
 
 const filteredCases = computed(() => {
     if (activeCaseFilter.value === 'all') return data.cases;

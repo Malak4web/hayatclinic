@@ -95,9 +95,9 @@ export const translations = {
             yearsExp: 'سنة خبرة',
         },
         reviews: {
-            eyebrow: 'ثقة آلاف المرضى',
-            title: 'تقييم 4.8 من 5 على Google',
-            sub: 'آراء حقيقية لمرضى عيادات حياة في فروع الشيخ زايد، 6 أكتوبر، والمهندسين.',
+            eyebrow: 'أصوات صنعتها الابتسامة',
+            title: 'ثقة تمتد من غرب القاهرة إلى العالم',
+            sub: 'تجارب يرويها ضيوف عيادات الحياة من مصر والخليج وأوروبا — حيث تتحدث النتائج عن نفسها.',
         },
         booking: {
             eyebrow: 'حجز فوري ومؤكد',
@@ -234,9 +234,9 @@ export const translations = {
             yearsExp: 'Yrs Exp',
         },
         reviews: {
-            eyebrow: 'Trusted by Thousands',
-            title: 'Rated 4.8 / 5 on Google',
-            sub: 'Verified patient experiences across Sheikh Zayed, 6th of October, and Mohandessin.',
+            eyebrow: 'Voices Behind Every Smile',
+            title: 'Trusted from West Cairo to the World',
+            sub: 'Stories shared by Al-Hayat Clinics guests from Egypt, the Gulf, and Europe — where craftsmanship speaks for itself.',
         },
         booking: {
             eyebrow: 'Instant Confirmed Scheduling',
